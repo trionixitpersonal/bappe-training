@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+:root {
+  /* Mindvalley-inspired Color Palette */
+  --background: #FCFCFF;
+  --foreground: #1A1A2E;
+  
+  /* Primary Colors */
+  --primary-dark: #0A0A0A;
+  --primary-navy: #1A1A2E;
+  --primary-blue: #16213E;
+  
+  /* Accent Colors (Gradient-friendly) */
+  --accent-purple: #6A0572;
+  --accent-blue: #0E4C92;
+  --accent-cyan: #00D4FF;
+  
+  /* Text Colors */
+  --text-primary: #1A1A2E;
+  --text-secondary: #4A4A5E;
+  --text-muted: #8A8A9E;
+  --text-dark: #1A1A2E;
+  --text-light: #FFFFFF;
+  
+  /* UI Colors */
+  --border-color: rgba(26, 26, 46, 0.1);
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --hover-bg: rgba(26, 26, 46, 0.05);
+  
+  /* Gradient Colors */
+  --gradient-start: #6A0572;
+  --gradient-end: #0E4C92;
+}
+
+@theme inline {
+  /* Colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-navy: var(--primary-navy);
+  --color-primary-blue: var(--primary-blue);
+  
+  --color-accent-purple: var(--accent-purple);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-cyan: var(--accent-cyan);
+  
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-dark: var(--text-dark);
+  --color-text-light: var(--text-light);
+  
+  --color-border: var(--border-color);
+  --color-card-bg: var(--card-bg);
+  --color-hover-bg: var(--hover-bg);
+  
+  /* Fonts */
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  
+  /* Custom Utilities */
+  --gradient-primary: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+}
+
+/* Base Styles */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-feature-settings: "kern" 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Gradient Utility */
+.gradient-primary {
+  background: linear-gradient(135deg, var(--accent-purple) 0%, var(--accent-blue) 100%);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent-purple) 0%, var(--accent-cyan) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Animation Utilities */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-from-top {
+  from {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-in {
+  animation: fade-in 0.2s ease-out;
+}
+
+.fade-in {
+  animation: fade-in 0.2s ease-out;
+}
+
+.slide-in-from-top-2 {
+  animation: slide-in-from-top 0.2s ease-out;
+}
+
+/* Performance Optimizations */
+* {
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
