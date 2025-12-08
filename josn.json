@@ -1,0 +1,138 @@
+{
+  "program":
+  {"course": {
+    "id": "ai-powered-marketing-001",
+    "title": "AI-Powered Marketing",
+    "program": "Digital Marketing",
+    "level": "Intermediate",
+    "estimated_duration": "8 weeks",
+    "prerequisites": [
+      "Basic understanding of digital marketing",
+      "Familiarity with social media platforms",
+      "Basic computer skills"
+    ],
+    
+    "overview": {
+      "what_is_about": "<div class='prose prose-gray dark:prose-invert max-w-none'><p class='text-muted-foreground text-lg leading-7'>This course explores how artificial intelligence is revolutionizing the marketing landscape. You'll learn to leverage AI tools for customer segmentation, content creation, predictive analytics, and automated campaign optimization.</p></div>",
+      
+      "goal": "<div class='prose prose-gray dark:prose-invert max-w-none'><h2 class='mt-10 scroll-m-20 border-b border-border pb-2 text-2xl sm:text-3xl font-semibold tracking-tight transition-colors first:mt-0'>Course Goals</h2><p class='leading-7 mt-6 text-foreground'>To equip marketers with practical AI skills that can increase campaign effectiveness by 30-50% while reducing manual workload.</p><ul class='my-6 ml-6 list-disc space-y-2 text-foreground'><li class='leading-7'>Master AI tools for content creation and optimization</li><li class='leading-7'>Implement predictive analytics for customer behavior</li><li class='leading-7'>Automate marketing workflows with AI</li><li class='leading-7'>Measure and optimize AI-driven campaigns</li></ul></div>",
+      
+      "application_examples": "<div class='prose prose-gray dark:prose-invert max-w-none'><h2 class='mt-10 scroll-m-20 border-b border-border pb-2 text-2xl sm:text-3xl font-semibold tracking-tight transition-colors first:mt-0'>Real-World Applications</h2><p class='leading-7 mt-6 text-foreground'>Companies using AI in marketing see significant improvements in ROI and customer engagement. For example:</p><div class='my-8 w-full overflow-x-auto rounded-lg border border-border shadow-sm bg-card'><table class='w-full'><thead class='bg-muted'><tr class='border-b border-border'><th class='px-4 py-3 text-left font-semibold text-foreground'>Company</th><th class='px-4 py-3 text-left font-semibold text-foreground'>AI Application</th><th class='px-4 py-3 text-left font-semibold text-foreground'>Results</th></tr></thead><tbody><tr class='border-b border-border hover:bg-muted/50 transition-colors'><td class='px-4 py-3 text-foreground'>Netflix</td><td class='px-4 py-3 text-foreground'>Personalized recommendations</td><td class='px-4 py-3 text-foreground'>80% of watched content from recommendations</td></tr><tr class='border-b border-border hover:bg-muted/50 transition-colors'><td class='px-4 py-3 text-foreground'>Amazon</td><td class='px-4 py-3 text-foreground'>Predictive product suggestions</td><td class='px-4 py-3 text-foreground'>35% of revenue from recommendations</td></tr><tr class='hover:bg-muted/50 transition-colors'><td class='px-4 py-3 text-foreground'>Spotify</td><td class='px-4 py-3 text-foreground'>AI-curated playlists</td><td class='px-4 py-3 text-foreground'>31% increase in user engagement</td></tr></tbody></table></div></div>",
+      
+      "learning_method": "<div class='prose prose-gray dark:prose-invert max-w-none'><h2 class='mt-10 scroll-m-20 border-b border-border pb-2 text-2xl sm:text-3xl font-semibold tracking-tight transition-colors first:mt-0'>Learning Methodology</h2><p class='leading-7 mt-6 text-foreground'>This course follows a <a href='#' class='text-primary font-medium underline underline-offset-4 transition-colors hover:text-primary/80'>project-based learning approach</a> where you'll build real marketing campaigns using AI tools.</p><blockquote class='mt-6 border-l-4 border-primary/30 pl-6 italic text-muted-foreground bg-muted py-4 rounded-r'>\"Learning by doing is the most effective way to master AI marketing tools.\"</blockquote><ul class='my-6 ml-6 list-disc space-y-2 text-foreground'><li class='leading-7'>Weekly hands-on projects</li><li class='leading-7'>Case study analysis</li><li class='leading-7'>Tool implementation exercises</li><li class='leading-7'>Peer review sessions</li></ul></div>",
+      
+      "outcome": "<div class='prose prose-gray dark:prose-invert max-w-none'><h2 class='mt-10 scroll-m-20 border-b border-border pb-2 text-2xl sm:text-3xl font-semibold tracking-tight transition-colors first:mt-0'>Learning Outcomes</h2><p class='leading-7 mt-6 text-foreground'>By completing this course, you will be able to:</p><ul class='my-6 ml-6 list-disc space-y-2 text-foreground'><li class='leading-7'>Implement AI-driven marketing strategies</li><li class='leading-7'>Use ChatGPT and other AI tools for content creation</li><li class='leading-7'>Analyze customer data with predictive algorithms</li><li class='leading-7'>Optimize ad campaigns using AI recommendations</li><li class='leading-7'>Build automated marketing workflows</li><li class='leading-7'>Measure AI marketing ROI effectively</li></ul></div>"
+    },
+    
+    "parts": [
+      {
+        "part_number": 1,
+        "title": "Part 1: AI Marketing Fundamentals",
+        "duration": "Week 1-2",
+        "level": "Beginner",
+        "description": "Introduction to AI in marketing and basic tools",
+        
+        "lessons": [
+          {
+            "serial_no": 1,
+            "title": "Introduction to AI-Powered Marketing",
+            "short_overview": "Understanding the basics of AI in marketing and its transformative potential.",
+            
+            "main_content": "<div class='prose prose-gray dark:prose-invert max-w-none'><p class='text-muted-foreground text-lg leading-7'>Welcome to the world of AI-powered marketing! In this lesson, we'll explore how artificial intelligence is reshaping the marketing landscape and why it's becoming essential for modern marketers.</p><h2 class='mt-10 scroll-m-20 border-b border-border pb-2 text-2xl sm:text-3xl font-semibold tracking-tight transition-colors first:mt-0'>The AI Marketing Revolution</h2><p class='leading-7 mt-6 text-foreground'>Traditional marketing methods are being transformed by AI technologies that can <a href='#' class='text-primary font-medium underline underline-offset-4 transition-colors hover:text-primary/80'>analyze vast amounts of data</a> and make intelligent decisions in real-time.</p><blockquote class='mt-6 border-l-4 border-primary/30 pl-6 italic text-muted-foreground bg-muted py-4 rounded-r'>\"AI will contribute $15.7 trillion to the global economy by 2030, with marketing being one of the most impacted sectors.\" - PwC Report</blockquote><h3 class='mt-8 scroll-m-20 text-xl sm:text-2xl font-semibold tracking-tight text-foreground'>Key AI Marketing Technologies</h3><ul class='my-6 ml-6 list-disc space-y-2 text-foreground'><li class='leading-7'>Machine Learning for customer segmentation</li><li class='leading-7'>Natural Language Processing for content creation</li><li class='leading-7'>Predictive Analytics for campaign optimization</li><li class='leading-7'>Computer Vision for visual content analysis</li></ul><div class='my-8 w-full overflow-x-auto rounded-lg border border-border shadow-sm bg-card'><table class='w-full'><thead class='bg-muted'><tr class='border-b border-border'><th class='px-4 py-3 text-left font-semibold text-foreground'>AI Technology</th><th class='px-4 py-3 text-left font-semibold text-foreground'>Marketing Application</th><th class='px-4 py-3 text-left font-semibold text-foreground'>Impact</th></tr></thead><tbody><tr class='border-b border-border hover:bg-muted/50 transition-colors'><td class='px-4 py-3 text-foreground'>ChatGPT</td><td class='px-4 py-3 text-foreground'>Content Creation</td><td class='px-4 py-3 text-foreground'>Reduces content creation time by 70%</td></tr><tr class='border-b border-border hover:bg-muted/50 transition-colors'><td class='px-4 py-3 text-foreground'>Predictive Analytics</td><td class='px-4 py-3 text-foreground'>Customer Behavior</td><td class='px-4 py-3 text-foreground'>Improves conversion rates by 25%</td></tr></tbody></table></div></div>",
+            
+            "video_tutorial_link": "https://example.com/videos/ai-marketing-intro",
+            "other_resources": [
+              {
+                "type": "pdf",
+                "title": "AI Marketing Trends 2024",
+                "link": "https://example.com/resources/ai-trends.pdf"
+              },
+              {
+                "type": "video",
+                "title": "AI in Marketing Case Studies",
+                "link": "https://example.com/videos/case-studies"
+              }
+            ]
+          },
+          {
+            "serial_no": 2,
+            "title": "AI Tools for Marketers: Getting Started",
+            "short_overview": "Essential AI tools every marketer should know and how to implement them.",
+            "main_content": "<div class='prose prose-gray dark:prose-invert max-w-none'><p class='text-muted-foreground text-lg leading-7'>In this lesson, we'll explore practical AI tools that can immediately enhance your marketing efforts.</p><h2 class='mt-10 scroll-m-20 border-b border-border pb-2 text-2xl sm:text-3xl font-semibold tracking-tight transition-colors first:mt-0'>Essential AI Marketing Tools</h2><p class='leading-7 mt-6 text-foreground'>From content creation to analytics, AI tools are becoming indispensable for modern marketers. Let's explore the <a href='#' class='text-primary font-medium underline underline-offset-4 transition-colors hover:text-primary/80'>essential toolkit</a> for AI-powered marketing.</p></div>",
+            "video_tutorial_link": "https://example.com/videos/ai-tools-tutorial",
+            "other_resources": [
+              {
+                "type": "pdf",
+                "title": "AI Tools Comparison Guide",
+                "link": "https://example.com/resources/tools-guide.pdf"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "part_number": 2,
+        "title": "Part 2: AI Content Creation & Optimization",
+        "duration": "Week 3-4",
+        "level": "Intermediate",
+        "description": "Using AI for content generation, optimization, and personalization",
+        
+        "lessons": [
+          {
+            "serial_no": 3,
+            "title": "AI-Powered Content Generation",
+            "short_overview": "Learn how to use AI tools to create engaging marketing content efficiently.",
+            "main_content": "<div class='prose prose-gray dark:prose-invert max-w-none'><p class='text-muted-foreground text-lg leading-7'>Content creation is one of the most time-consuming aspects of marketing. AI can revolutionize this process.</p></div>",
+            "video_tutorial_link": "https://example.com/videos/content-generation",
+            "other_resources": []
+          }
+        ]
+      },
+      {
+        "part_number": 3,
+        "title": "Part 3: Advanced AI Analytics & Automation",
+        "duration": "Week 5-8",
+        "level": "Advanced",
+        "description": "Advanced predictive analytics and marketing automation with AI",
+        
+        "lessons": [
+          {
+            "serial_no": 4,
+            "title": "Predictive Analytics for Marketing",
+            "short_overview": "Using AI to predict customer behavior and optimize marketing strategies.",
+            "main_content": "<div class='prose prose-gray dark:prose-invert max-w-none'><p class='text-muted-foreground text-lg leading-7'>Predictive analytics uses historical data and machine learning to forecast future outcomes.</p></div>",
+            "video_tutorial_link": "https://example.com/videos/predictive-analytics",
+            "other_resources": [
+              {
+                "type": "pdf",
+                "title": "Predictive Analytics Handbook",
+                "link": "https://example.com/resources/analytics-handbook.pdf"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    
+    "instructor": {
+      "name": "Alex Johnson",
+      "bio": "AI Marketing Strategist with 10+ years experience",
+      "email": "alex@example.com"
+    },
+    
+    "assessment": {
+      "quizzes": 4,
+      "projects": 2,
+      "final_exam": true,
+      "certificate_requirements": "Complete all assignments with minimum 70% score"
+    },
+    
+    "metadata": {
+      "created_date": "2024-01-15",
+      "last_updated": "2024-01-15",
+      "version": "1.0",
+      "language": "English"
+    }
+  }
+  }
+}
