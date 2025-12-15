@@ -3,7 +3,7 @@ from logging.config import fileConfig
 from sqlalchemy import engine_from_config
 from sqlalchemy import pool
 from sqlmodel import SQLModel
-from models.sqlmodels import User, Program, Instructor, Course, CoursePart, Lesson, LessonResource, Enrollment, LessonProgress, LessonBookmark, LessonStar
+from models.sqlModels import User, Program, Instructor, Course, CoursePart, Lesson, LessonResource, Enrollment, LessonProgress, LessonBookmark, LessonStar
 from alembic import context
 
 # this is the Alembic Config object, which provides

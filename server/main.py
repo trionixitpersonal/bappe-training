@@ -8,6 +8,11 @@ from contextlib import asynccontextmanager
 from util.db import SessionDep, async_engine, AsyncSessionLocal
 from sqlalchemy.exc import SQLAlchemyError
 import time
+from fastapi.staticfiles import StaticFiles
+
+
+from routes import createRoutes, userRoutes, adminRoutes, readRouter, publicRoutes
+from routes.auth import localAuth, googleAuth
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -15,8 +20,8 @@ async def lifespan(app: FastAPI):
     print("🚀 Starting server...")
     
     # Create tables on startup
-    async with async_engine.begin() as conn:
-        await conn.run_sync(SQLModel.metadata.create_all)
+    # async with async_engine.begin() as conn:
+    #     await conn.run_sync(SQLModel.metadata.create_all)
     
     # Verify database connection
     try:
@@ -37,8 +42,8 @@ async def lifespan(app: FastAPI):
 app = FastAPI(lifespan=lifespan)
 
 origins = [
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
 ]
 
 app.add_middleware(
@@ -48,6 +53,15 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.include_router(userRoutes.router)
+# app.include_router(adminRoutes.router)
+app.include_router(createRoutes.router)
+app.include_router(readRouter.router)
+app.include_router(localAuth.router)
+app.include_router(googleAuth.router)
+app.include_router(publicRoutes.router)
+
+app.mount("/static", StaticFiles(directory="static"), name="static")
 
 @app.get("/")
 async def root():

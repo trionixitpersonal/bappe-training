@@ -100,6 +100,10 @@ const data = {
           url: "/admin/create/program",
         },
         {
+          title: "Instructor",
+          url: "/admin/create/instructor",
+        },
+        {
           title: "Course",
           url: "/admin/create/course",
         },

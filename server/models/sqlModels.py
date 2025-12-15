@@ -1,7 +1,7 @@
 # models.py - Complete SQLModel Schema for Course Platform
 from sqlmodel import SQLModel, Field, Relationship, Column, JSON
 from typing import Optional, List
-from datetime import datetime
+from datetime import datetime, timezone
 from enum import Enum
 import uuid
 from sqlalchemy import UniqueConstraint, Index, Text
@@ -13,6 +13,14 @@ class CourseLevelEnum(str, Enum):
     INTERMEDIATE = "Intermediate"
     ADVANCED = "Advanced"
 
+class UserRole(str, Enum):
+    STUDENT = "student"
+    ADMIN = "admin"
+
+class UserAuthProvider(str, Enum):
+    local = "local-jwt-auth"
+    google = "https://accounts.google.com"
+    facebook = "facebook-oauth2"
 
 class ResourceTypeEnum(str, Enum):
     PDF = "pdf"
@@ -51,18 +59,24 @@ class User(UUIDMixin, TimestampMixin, table=True):
     __tablename__ = "users"
     
     email: str = Field(unique=True, index=True, nullable=False, max_length=255)
-    username: str = Field(unique=True, index=True, nullable=False, max_length=100)
+    first_name:str = Field(unique=False, index=True, nullable=False, max_length=100)
+    last_name:str = Field(unique=False, index=True, nullable=False, max_length=100)
+    #use first name as username
+    username: str = Field(unique=False, index=True, nullable=False, max_length=100)
+    #combine first name and last name  as full name
     full_name: Optional[str] = Field(default=None, max_length=255)
     password_hash: str = Field(nullable=False, max_length=255)
+
     is_active: bool = Field(default=True, nullable=False)
-    is_instructor: bool = Field(default=False, nullable=False)
-    is_admin: bool = Field(default=False, nullable=False)
+    is_verified: bool = Field(default=False, nullable=False)
+    role: UserRole = Field(default= UserRole.STUDENT, index=True)
+    auth_provider: UserAuthProvider = Field(default=UserAuthProvider.local, index=True)
+    
     profile_image_url: Optional[str] = Field(default=None, max_length=500)
     bio: Optional[str] = Field(default=None, sa_column=Column(Text))
     
     # Relationships
     enrollments: List["Enrollment"] = Relationship(back_populates="user")
-    instructed_courses: List["Course"] = Relationship(back_populates="instructor")
     lesson_progress: List["LessonProgress"] = Relationship(back_populates="user")
     bookmarked_lessons: List["LessonBookmark"] = Relationship(back_populates="user")
     starred_lessons: List["LessonStar"] = Relationship(back_populates="user")
@@ -74,7 +88,7 @@ class Program(UUIDMixin, TimestampMixin, table=True):
     
     title: str = Field(nullable=False, max_length=255, index=True)
     slug: str = Field(unique=True, index=True, nullable=False, max_length=255)
-    description: str = Field(sa_column=Column(Text))  # HTML content
+    description: str = Field(sa_column=Column(Text))
     thumbnail_url: Optional[str] = Field(default=None, max_length=500)
     alt_text: Optional[str] = Field(default=None, max_length=255)
     is_active: bool = Field(default=True, nullable=False)
@@ -87,72 +101,72 @@ class Program(UUIDMixin, TimestampMixin, table=True):
 # ==================== INSTRUCTOR MODEL ====================
 class Instructor(UUIDMixin, TimestampMixin, table=True):
     __tablename__ = "instructors"
-    
-    user_id: uuid.UUID = Field(foreign_key="users.id", unique=True, index=True)
+
     name: str = Field(nullable=False, max_length=255)
     bio: str = Field(sa_column=Column(Text))
     email: str = Field(nullable=False, max_length=255)
     thumbnail_url: Optional[str] = Field(default=None, max_length=500)
     alt_text: Optional[str] = Field(default=None, max_length=255)
     is_featured: bool = Field(default=False, nullable=False)
-    
+
     # Social links (stored as JSON)
     social_links: Optional[dict] = Field(default=None, sa_column=Column(JSON))
-    
+
     # Relationships
-    courses: List["Course"] = Relationship(back_populates="instructor_detail")
+    courses: List["Course"] = Relationship(back_populates="instructor")
 
 
 # ==================== COURSE MODEL ====================
 class Course(UUIDMixin, TimestampMixin, table=True):
     __tablename__ = "courses"
-    
+
     title: str = Field(nullable=False, max_length=255, index=True)
     slug: str = Field(unique=True, index=True, nullable=False, max_length=255)
-    overview: str = Field(sa_column=Column(Text))  # HTML content
-    
+    overview: str = Field(sa_column=Column(Text))
+
+    thumbnail_url: Optional[str] = Field(default=None, max_length=500)
+    alt_text: Optional[str] = Field(default=None, max_length=255)
+
+    # Video and resources
+    video_tutorial_link: Optional[str] = Field(default=None, max_length=500)
+    video_duration_seconds: Optional[int] = Field(default=None)
+
     # Foreign Keys
     program_id: uuid.UUID = Field(foreign_key="programs.id", nullable=False, index=True)
-    instructor_id: uuid.UUID = Field(foreign_key="users.id", nullable=False, index=True)
-    instructor_detail_id: Optional[uuid.UUID] = Field(
-        foreign_key="instructors.id", 
-        nullable=True, 
-        index=True
-    )
-    
+    instructor_id: uuid.UUID = Field(foreign_key="instructors.id", nullable=False, index=True)
+
     # Course metadata
     level: CourseLevelEnum = Field(default=CourseLevelEnum.BEGINNER, nullable=False)
-    estimated_duration: str = Field(nullable=False, max_length=100)  # e.g., "8 weeks"
-    prerequisites: Optional[List[str]] = Field(default=None, sa_column=Column(JSON))
-    
+    estimated_duration: str = Field(nullable=False, max_length=100)
+
     # Status and visibility
-    is_published: bool = Field(default=False, nullable=False)
+    is_published: bool = Field(default=True, nullable=False)
     is_featured: bool = Field(default=False, nullable=False)
     published_at: Optional[datetime] = Field(default=None)
-    
+
     # Pricing (for future use)
     is_free: bool = Field(default=True, nullable=False)
     price: Optional[float] = Field(default=None)
-    
+
     # SEO and metadata
     meta_description: Optional[str] = Field(default=None, max_length=500)
     tags: Optional[List[str]] = Field(default=None, sa_column=Column(JSON))
-    
+
     # Stats (denormalized for performance)
     total_enrollments: int = Field(default=0, nullable=False)
     total_lessons: int = Field(default=0, nullable=False)
     average_rating: Optional[float] = Field(default=None)
-    
+
     # Relationships
     program: Optional[Program] = Relationship(back_populates="courses")
-    instructor: Optional[User] = Relationship(back_populates="instructed_courses")
-    instructor_detail: Optional[Instructor] = Relationship(back_populates="courses")
+    instructor: Optional[Instructor] = Relationship(back_populates="courses")
     parts: List["CoursePart"] = Relationship(
         back_populates="course",
         sa_relationship_kwargs={"order_by": "CoursePart.part_number"}
     )
+    lessons: List["Lesson"] = Relationship(back_populates="course")
     enrollments: List["Enrollment"] = Relationship(back_populates="course")
-    
+
     __table_args__ = (
         Index('idx_course_slug', 'slug'),
         Index('idx_course_published', 'is_published', 'published_at'),
@@ -167,7 +181,7 @@ class CoursePart(UUIDMixin, TimestampMixin, table=True):
     course_id: uuid.UUID = Field(foreign_key="courses.id", nullable=False, index=True)
     part_number: int = Field(nullable=False)
     title: str = Field(nullable=False, max_length=255)
-    duration: str = Field(nullable=False, max_length=100)  # e.g., "Week 1-2"
+    duration: str = Field(nullable=False, max_length=100)
     level: CourseLevelEnum = Field(default=CourseLevelEnum.BEGINNER, nullable=False)
     description: str = Field(sa_column=Column(Text))
     is_published: bool = Field(default=True, nullable=False)
@@ -189,12 +203,16 @@ class CoursePart(UUIDMixin, TimestampMixin, table=True):
 class Lesson(UUIDMixin, TimestampMixin, table=True):
     __tablename__ = "lessons"
     
+    course_id: uuid.UUID = Field(foreign_key="courses.id", nullable=False, index=True)
     part_id: uuid.UUID = Field(foreign_key="course_parts.id", nullable=False, index=True)
     serial_no: int = Field(nullable=False)
     title: str = Field(nullable=False, max_length=255, index=True)
     slug: str = Field(nullable=False, max_length=255, index=True)
     short_overview: str = Field(sa_column=Column(Text))
-    main_content: str = Field(sa_column=Column(Text))  # HTML content
+    main_content: str = Field(sa_column=Column(Text))
+    
+    thumbnail_url: Optional[str] = Field(default=None, max_length=500)
+    alt_text: Optional[str] = Field(default=None, max_length=255)
     
     # Video and resources
     video_tutorial_link: Optional[str] = Field(default=None, max_length=500)
@@ -210,6 +228,7 @@ class Lesson(UUIDMixin, TimestampMixin, table=True):
     total_stars: int = Field(default=0, nullable=False)
     
     # Relationships
+    course: Optional[Course] = Relationship(back_populates="lessons")
     part: Optional[CoursePart] = Relationship(back_populates="lessons")
     resources: List["LessonResource"] = Relationship(
         back_populates="lesson",
@@ -220,8 +239,9 @@ class Lesson(UUIDMixin, TimestampMixin, table=True):
     stars: List["LessonStar"] = Relationship(back_populates="lesson")
     
     __table_args__ = (
-        UniqueConstraint('part_id', 'serial_no', name='uq_part_lesson_serial'),
-        UniqueConstraint('part_id', 'slug', name='uq_part_lesson_slug'),
+        UniqueConstraint('course_id', 'part_id', 'serial_no', name='uq_course_part_lesson_serial'),
+        UniqueConstraint('course_id', 'part_id', 'slug', name='uq_course_part_lesson_slug'),
+        Index('idx_lesson_course', 'course_id'),
         Index('idx_lesson_part_serial', 'part_id', 'serial_no'),
         Index('idx_lesson_published', 'is_published'),
     )
@@ -302,14 +322,6 @@ class LessonProgress(UUIDMixin, TimestampMixin, table=True):
     is_completed: bool = Field(default=False, nullable=False)
     completed_at: Optional[datetime] = Field(default=None)
     
-    # Video progress (optional)
-    # video_progress_seconds: int = Field(default=0, nullable=False)
-    #video_completed_percentage: float = Field(default=0.0, nullable=False)
-    
-    # Time spent
-    # time_spent_seconds: int = Field(default=0, nullable=False)
-    # last_accessed_at: datetime = Field(default_factory=datetime.utcnow, nullable=False)
-    
     # Relationships
     user: Optional[User] = Relationship(back_populates="lesson_progress")
     lesson: Optional[Lesson] = Relationship(back_populates="progress_records")
@@ -359,14 +371,3 @@ class LessonStar(UUIDMixin, TimestampMixin, table=True):
         Index('idx_star_user', 'user_id', 'created_at'),
         Index('idx_star_lesson', 'lesson_id'),
     )
-
-
-# ==================== DATABASE INITIALIZATION ====================
-# def create_db_and_tables(engine):
-#     """Create all tables in the database"""
-#     SQLModel.metadata.create_all(engine)
-
-
-# def drop_db_and_tables(engine):
-#     """Drop all tables from the database (use with caution!)"""
-#     SQLModel.metadata.drop_all(engine)

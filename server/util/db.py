@@ -19,7 +19,7 @@ if database_url.startswith("postgresql://"):
 async_engine = create_async_engine(
     database_url,
     echo=False,
-    pool_size=20,
+    pool_size=30,
     max_overflow=10,
     pool_pre_ping=True,
     pool_recycle=3600,
