@@ -1,15 +1,18 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Squash as Hamburger } from "hamburger-react";
 import { Globe, ChevronDown } from "lucide-react";
 
+const base_url = process.env.NEXT_PUBLIC_API_BASE_URL;
+
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [isLangDropdownOpen, setIsLangDropdownOpen] = useState(false);
+  const [programs, setPrograms] = useState([]);
   const langDropdownRef = useRef(null);
   const navRef = useRef(null);
 
@@ -19,6 +22,7 @@ export default function Header() {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "unset";
+      setActiveDropdown(null); // Reset dropdown when closing menu
     }
   };
 
@@ -26,39 +30,61 @@ export default function Header() {
     setActiveDropdown(activeDropdown === index ? null : index);
   };
 
-  const navItems = [
-    {
-      label: "Home",
-      href: "#home",
-    },
-    {
-      label: "Programs",
-      href: "/programs",
-      dropdown: [
-        { label: "All Programs", href: "/programs" },
-        { label: "Communication Skills", href: "/course-item" },
-        { label: "Leadership Skills", href: "#course-2" },
-        { label: "Self Improvement", href: "#course-3" },
-        { label: "Finance", href: "#course-3" },
-      ],
-    },
-    {
-      label: "Events",
-      href: "#events",
-    },
-    {
-      label: "Gallery",
-      href: "#gallery",
-    },
-    {
-      label: "About Us",
-      href: "#about-us",
-    },
-    {
-      label: "Contact Us",
-      href: "#contact-us",
-    },
-  ];
+  // Fetch programs from API
+  useEffect(() => {
+    const fetchPrograms = async () => {
+      try {
+        const response = await fetch(`${base_url}/public/read/programs_short`);
+        if (response.ok) {
+          const data = await response.json();
+          setPrograms(data);
+        }
+      } catch (error) {
+        console.error("Error fetching programs:", error);
+      }
+    };
+
+    fetchPrograms();
+  }, []);
+
+  // Generate navItems with dynamic programs dropdown
+  const navItems = useMemo(() => {
+    const programsDropdown = [
+      { label: "All Programs", href: "/programs" },
+      ...programs.map((program) => ({
+        label: program.title,
+        href: `/programs/${program.slug}`,
+      })),
+    ];
+
+    return [
+      {
+        label: "Home",
+        href: "/",
+      },
+      {
+        label: "Programs",
+        href: "/programs",
+        dropdown: programsDropdown,
+      },
+      {
+        label: "Events",
+        href: "#events",
+      },
+      {
+        label: "Gallery",
+        href: "#gallery",
+      },
+      {
+        label: "About Us",
+        href: "#about-us",
+      },
+      {
+        label: "Contact Us",
+        href: "#contact-us",
+      },
+    ];
+  }, [programs]);
 
   const languages = [
     { code: "en", label: "English" },
@@ -86,6 +112,13 @@ export default function Header() {
     document.addEventListener("mousedown", handleClickOutside);
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
+  // Reset body overflow when component unmounts
+  useEffect(() => {
+    return () => {
+      document.body.style.overflow = "unset";
     };
   }, []);
 
@@ -131,24 +164,24 @@ export default function Header() {
                     {activeDropdown === index && (
                       <div className="absolute top-full left-0 mt-2 w-56 bg-card-bg backdrop-blur-md rounded-lg shadow-lg border border-border py-2 animate-in fade-in slide-in-from-top-2 duration-200">
                         {item.dropdown.map((subItem, subIndex) => (
-                          <a
+                          <Link
                             key={subIndex}
                             href={subItem.href}
                             className="block px-4 py-2.5 text-text-secondary hover:text-text-primary hover:bg-hover-bg transition-colors duration-150 text-sm"
                           >
                             {subItem.label}
-                          </a>
+                          </Link>
                         ))}
                       </div>
                     )}
                   </div>
                 ) : (
-                  <a
+                  <Link
                     href={item.href}
                     className="text-text-primary hover:text-accent-purple transition-colors duration-200 font-medium text-sm xl:text-base py-2"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 )}
               </div>
             ))}
@@ -191,12 +224,12 @@ export default function Header() {
             </div>
 
             {/* CTA Button - Desktop */}
-            <a
+            <Link
               href="#membership"
               className="hidden md:inline-block gradient-primary text-text-light px-6 py-2.5 rounded-full font-semibold text-sm hover:opacity-90 transition-opacity duration-200"
             >
               Get Started
-            </a>
+            </Link>
 
             {/* Hamburger Menu - Mobile */}
             <div className="lg:hidden">
@@ -211,72 +244,83 @@ export default function Header() {
         </div>
 
         {/* Mobile Menu */}
-        <div
-          className={`lg:hidden fixed inset-0 top-16 bg-background z-40 transform transition-transform duration-300 ease-in-out ${
-            isMenuOpen ? "translate-x-0" : "translate-x-full"
-          }`}
-        >
-          <div className="flex flex-col h-full overflow-y-auto px-4 py-6 space-y-1">
-            {navItems.map((item, index) => (
-              <div key={index} className="border-b border-border pb-4 mb-4">
-                {item.dropdown ? (
-                  <div>
-                    <button
-                      onClick={() => handleDropdown(`mobile-${index}`)}
-                      className="flex items-center justify-between w-full text-left text-text-primary font-semibold text-lg py-3"
-                    >
-                      <span>{item.label}</span>
-                      <ChevronDown
-                        className={`w-5 h-5 transition-transform duration-200 ${
-                          activeDropdown === `mobile-${index}`
-                            ? "rotate-180"
-                            : ""
-                        }`}
-                      />
-                    </button>
-                    {activeDropdown === `mobile-${index}` && (
-                      <div className="mt-2 space-y-1 pl-4">
-                        {item.dropdown.map((subItem, subIndex) => (
-                          <a
-                            key={subIndex}
-                            href={subItem.href}
-                            onClick={toggleMenu}
-                            className="block py-2.5 text-text-secondary hover:text-accent-purple transition-colors duration-150"
-                          >
-                            {subItem.label}
-                          </a>
-                        ))}
+        {isMenuOpen && (
+          <>
+            {/* Overlay for mobile menu */}
+            <div
+              className="lg:hidden fixed inset-0 bg-black/60 z-40 top-16"
+              onClick={toggleMenu}
+            />
+
+            {/* Mobile Menu Content */}
+            <div className="lg:hidden fixed inset-x-0 top-16 bottom-0 bg-background z-50 overflow-y-auto">
+              <div className="flex flex-col px-4 py-6 space-y-1">
+                {navItems.map((item, index) => (
+                  <div
+                    key={index}
+                    className="border-b border-border last:border-b-0"
+                  >
+                    {item.dropdown ? (
+                      <div>
+                        <button
+                          onClick={() => handleDropdown(`mobile-${index}`)}
+                          className="flex items-center justify-between w-full text-left text-text-primary font-semibold text-base py-4"
+                        >
+                          <span>{item.label}</span>
+                          <ChevronDown
+                            className={`w-5 h-5 transition-transform duration-200 flex-shrink-0 ${
+                              activeDropdown === `mobile-${index}`
+                                ? "rotate-180"
+                                : ""
+                            }`}
+                          />
+                        </button>
+                        <div
+                          className={`overflow-hidden transition-all duration-300 ${
+                            activeDropdown === `mobile-${index}`
+                              ? "max-h-[500px] opacity-100"
+                              : "max-h-0 opacity-0"
+                          }`}
+                        >
+                          <div className="pb-3 space-y-1">
+                            {item.dropdown.map((subItem, subIndex) => (
+                              <Link
+                                key={subIndex}
+                                href={subItem.href}
+                                onClick={toggleMenu}
+                                className="block py-2.5 pl-6 pr-4 text-text-secondary hover:text-accent-purple hover:bg-hover-bg rounded-lg transition-colors duration-150"
+                              >
+                                {subItem.label}
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
                       </div>
+                    ) : (
+                      <Link
+                        href={item.href}
+                        onClick={toggleMenu}
+                        className="block text-text-primary font-semibold text-base py-4 hover:text-accent-purple transition-colors duration-150"
+                      >
+                        {item.label}
+                      </Link>
                     )}
                   </div>
-                ) : (
-                  <a
-                    href={item.href}
-                    onClick={toggleMenu}
-                    className="block text-text-primary font-semibold text-lg py-3 hover:text-accent-purple transition-colors duration-150"
-                  >
-                    {item.label}
-                  </a>
-                )}
-              </div>
-            ))}
-            {/* Mobile CTA */}
-            <a
-              href="#membership"
-              onClick={toggleMenu}
-              className="mt-6 gradient-primary text-text-light px-6 py-3 rounded-full font-semibold text-center hover:opacity-90 transition-opacity duration-200"
-            >
-              Get Started
-            </a>
-          </div>
-        </div>
+                ))}
 
-        {/* Overlay for mobile menu */}
-        {isMenuOpen && (
-          <div
-            className="lg:hidden fixed inset-0 bg-black bg-opacity-50 z-30 top-16"
-            onClick={toggleMenu}
-          />
+                {/* Mobile CTA */}
+                <div className="pt-4">
+                  <Link
+                    href="#membership"
+                    onClick={toggleMenu}
+                    className="block gradient-primary text-text-light px-6 py-3 rounded-full font-semibold text-center hover:opacity-90 transition-opacity duration-200"
+                  >
+                    Get Started
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </>
         )}
       </nav>
     </header>

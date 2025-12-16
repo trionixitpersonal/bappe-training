@@ -809,7 +809,7 @@ async def create_course_part(
             detail="An unexpected error occurred"
         )
     
-@router.post("/create/lessons", response_model=CreateLessonResponse)
+@router.post("/lesson", response_model=CreateLessonResponse)
 async def create_lesson(
     session: SessionDep,
     course_id: Annotated[str, Form()],

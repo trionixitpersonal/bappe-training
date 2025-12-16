@@ -1,4 +1,4 @@
-import FAQItem from "@/compoents/FAQItem";
+import FAQItem from "@/components/ui/FAQItem";
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight } from "lucide-react";
 

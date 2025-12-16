@@ -1,4 +1,4 @@
-import { ProgramCard } from "@/compoents/ProgramCard";
+import { ProgramCard } from "@/components/ui/ProgramCard";
 
 import React from "react";
 import { BentoGrid, BentoGridItem } from "@/components/ui/bento-grid";

@@ -23,10 +23,10 @@ export default function InstructorSection() {
             </div>
           </section>
         </div>
-        <div className="box-border caret-transparent min-h-fit">
+        {/* <div className="box-border caret-transparent min-h-fit">
           <InstructorCredentials />
-        </div>
-        <div className="box-border caret-transparent hidden min-h-fit md:block">
+        </div> */}
+        {/* <div className="box-border caret-transparent hidden min-h-fit md:block">
           <section className="box-border caret-transparent min-h-fit">
             <span className="box-border caret-transparent hidden"></span>
             <div className="box-border caret-transparent max-w-none min-h-fit w-full mx-auto px-4 md:max-w-[1200px] md:px-0">
@@ -53,8 +53,8 @@ export default function InstructorSection() {
               </div>
             </div>
           </section>
-        </div>
-        <InstructorMedia />
+        </div> */}
+        {/* <InstructorMedia /> */}
       </div>
     </section>
   );

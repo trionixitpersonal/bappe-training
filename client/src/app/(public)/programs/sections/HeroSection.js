@@ -53,19 +53,16 @@ const HeroVideo = () => {
             <div className="relative box-border caret-transparent">
               <div className="box-border caret-transparent">
                 <div
-                  preload="auto"
-                  playsinline="true"
-                  autoplay="true"
                   role="region"
                   aria-label="Video Player"
                   className="relative text-white text-[10px] bg-black box-border caret-transparent h-0 leading-[10px] max-w-full align-top w-full overflow-hidden mx-auto pt-[56.25%] rounded-2xl font-arial"
                 >
                   <video
-                    autoplay=""
-                    playsinline="playsinline"
+                    autoPlay
+                    playsInline
                     preload="auto"
                     src="https://assets.mindvalley.com/api/v1/assets/419adf75-1cab-400c-88b0-0236c32bce03.mp4"
-                    muted="muted"
+                    muted
                     className="absolute box-border caret-transparent h-full max-w-full w-full left-0 top-0"
                   >
                     <p className="text-lg bg-black box-border caret-transparent h-[150px] leading-[normal] text-center w-[300px] mx-auto p-5">

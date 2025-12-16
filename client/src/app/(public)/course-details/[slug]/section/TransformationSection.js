@@ -1,4 +1,4 @@
-import ImpactCards from "../components/ImpactCards";
+import AcademicFocusCards from "../components/ImpactCards";
 
 export default function TransformationSection() {
   return (
@@ -21,7 +21,7 @@ export default function TransformationSection() {
           </div>
         </div>
         <div className="box-border caret-transparent max-w-none min-h-fit w-full mt-8 mx-auto px-4 md:max-w-[1200px] md:mt-16 md:px-0">
-          <ImpactCards />
+          <AcademicFocusCards />
         </div>
       </div>
     </section>

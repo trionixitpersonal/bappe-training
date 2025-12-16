@@ -97,8 +97,9 @@ const resourceSchema = z.object({
     .max(255, "Resource title must be at most 255 characters."),
   link: z
     .string()
-    .min(1, "Resource link is required.")
-    .max(500, "Resource link must be at most 500 characters."),
+    .max(500, "Resource link must be at most 500 characters.")
+    .optional()
+    .nullable(),
   description: z.string().optional().nullable(),
   file_size_bytes: z
     .number()
@@ -177,6 +178,7 @@ export default function CreateLessonForm() {
     description: "",
     is_published: true,
   });
+  const [resourceFiles, setResourceFiles] = useState([]);
 
   const form = useForm({
     resolver: zodResolver(formSchema),
@@ -208,6 +210,7 @@ export default function CreateLessonForm() {
   // Watch title to generate preview values
   const watchedTitle = form.watch("title");
   const watchedCourseId = form.watch("course_id");
+  const watchedPartId = form.watch("part_id");
   const generatedSlug = watchedTitle ? generateSlug(watchedTitle) : "";
   const generatedAltText = watchedTitle || "";
 
@@ -443,9 +446,51 @@ export default function CreateLessonForm() {
         formData.append("thumbnail", data.thumbnail[0]);
       }
 
-      // Append resources as JSON
+      // Process resources and resource files
       if (data.resources && data.resources.length > 0) {
-        formData.append("resources", JSON.stringify(data.resources));
+        // Validate and prepare resources
+        const processedResources = [];
+        const filesToUpload = [];
+
+        for (let i = 0; i < data.resources.length; i++) {
+          const resource = data.resources[i];
+          const resourceFile = resourceFiles[i];
+
+          // Validate: either file or link must be provided
+          const hasFile = resourceFile !== null && resourceFile !== undefined;
+          const hasLink = resource.link && resource.link.trim().length > 0;
+
+          if (!hasFile && !hasLink) {
+            throw new Error(
+              `Resource ${i + 1} must have either a file or a link.`
+            );
+          }
+
+          // Prepare resource data
+          const processedResource = {
+            ...resource,
+            link: hasFile ? "" : resource.link || "", // Clear link if file is provided
+            file_size_bytes: hasFile
+              ? resourceFile.size
+              : resource.file_size_bytes,
+          };
+
+          processedResources.push(processedResource);
+
+          // Add file to upload array (null if no file)
+          filesToUpload.push(hasFile ? resourceFile : null);
+        }
+
+        // Append resources as JSON
+        formData.append("resources", JSON.stringify(processedResources));
+
+        // Append resource files in the same order as resources
+        // Backend matches files to resources by index, so we append all files in order
+        filesToUpload.forEach((file) => {
+          if (file !== null && file !== undefined) {
+            formData.append("resource_files", file);
+          }
+        });
       }
       // Log FormData contents for debugging
       logFormData(formData);
@@ -475,6 +520,7 @@ export default function CreateLessonForm() {
       form.reset();
       setCurrentStep(1);
       setCourseParts([]);
+      setResourceFiles([]);
     } catch (error) {
       // Show error toast
       toast.error("Failed to create lesson", {
@@ -530,6 +576,42 @@ export default function CreateLessonForm() {
       description: null,
       file_size_bytes: null,
       display_order: resourceFields.length,
+    });
+    // Add empty slot for file
+    setResourceFiles((prev) => [...prev, null]);
+  };
+
+  const handleResourceFileChange = (index, file) => {
+    setResourceFiles((prev) => {
+      const newFiles = [...prev];
+      newFiles[index] = file;
+      return newFiles;
+    });
+    // Clear link when file is selected
+    if (file) {
+      form.setValue(`resources.${index}.link`, "");
+    }
+  };
+
+  const handleResourceLinkChange = (index, link) => {
+    form.setValue(`resources.${index}.link`, link);
+    // Clear file when link is provided
+    if (link && link.trim().length > 0) {
+      setResourceFiles((prev) => {
+        const newFiles = [...prev];
+        newFiles[index] = null;
+        return newFiles;
+      });
+    }
+  };
+
+  const handleRemoveResource = (index) => {
+    removeResource(index);
+    // Remove corresponding file
+    setResourceFiles((prev) => {
+      const newFiles = [...prev];
+      newFiles.splice(index, 1);
+      return newFiles;
     });
   };
 
@@ -1201,7 +1283,7 @@ export default function CreateLessonForm() {
                             type="button"
                             variant="ghost"
                             size="sm"
-                            onClick={() => removeResource(index)}
+                            onClick={() => handleRemoveResource(index)}
                             disabled={isSubmitting}
                           >
                             <X className="w-4 h-4" />
@@ -1258,27 +1340,142 @@ export default function CreateLessonForm() {
                             )}
                           />
 
-                          <Controller
-                            name={`resources.${index}.link`}
-                            control={form.control}
-                            render={({ field, fieldState }) => (
-                              <Field
-                                data-invalid={fieldState.invalid}
-                                className="lg:col-span-2"
-                              >
-                                <FieldLabel>Link *</FieldLabel>
-                                <Input
-                                  {...field}
-                                  type="url"
-                                  placeholder="https://example.com/resource"
-                                  aria-invalid={fieldState.invalid}
-                                />
-                                {fieldState.invalid && (
-                                  <FieldError errors={[fieldState.error]} />
+                          {/* File Upload or Link - User can choose either */}
+                          <Field className="lg:col-span-2">
+                            <FieldLabel>
+                              File Upload or Link *
+                              {resourceFiles[index] && (
+                                <span className="ml-2 text-xs text-green-600 font-normal">
+                                  (File selected)
+                                </span>
+                              )}
+                              {!resourceFiles[index] &&
+                                form.watch(`resources.${index}.link`) &&
+                                form
+                                  .watch(`resources.${index}.link`)
+                                  .trim() && (
+                                  <span className="ml-2 text-xs text-blue-600 font-normal">
+                                    (Link provided)
+                                  </span>
                                 )}
-                              </Field>
-                            )}
-                          />
+                            </FieldLabel>
+                            <div className="space-y-3">
+                              {/* File Upload Option */}
+                              <div>
+                                <label className="text-sm font-medium mb-2 block">
+                                  Upload File:
+                                </label>
+                                <div className="flex gap-2 items-center">
+                                  <input
+                                    key={`resource-file-${index}-${
+                                      resourceFiles[index]
+                                        ? "has-file"
+                                        : "no-file"
+                                    }`}
+                                    type="file"
+                                    onChange={(e) => {
+                                      const file = e.target.files?.[0] || null;
+                                      handleResourceFileChange(index, file);
+                                    }}
+                                    disabled={
+                                      isSubmitting ||
+                                      (form.watch(`resources.${index}.link`) &&
+                                        form
+                                          .watch(`resources.${index}.link`)
+                                          .trim())
+                                    }
+                                    className="flex-1 text-sm file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-primary-foreground hover:file:bg-primary/90"
+                                  />
+                                  {resourceFiles[index] && (
+                                    <Button
+                                      type="button"
+                                      variant="outline"
+                                      size="sm"
+                                      onClick={() => {
+                                        handleResourceFileChange(index, null);
+                                      }}
+                                      disabled={isSubmitting}
+                                    >
+                                      <X className="w-4 h-4" />
+                                    </Button>
+                                  )}
+                                </div>
+                                {resourceFiles[index] && (
+                                  <p className="mt-1 text-sm text-muted-foreground">
+                                    Selected: {resourceFiles[index].name} (
+                                    {(resourceFiles[index].size / 1024).toFixed(
+                                      2
+                                    )}{" "}
+                                    KB)
+                                  </p>
+                                )}
+                              </div>
+
+                              {/* Divider */}
+                              <div className="relative">
+                                <div className="absolute inset-0 flex items-center">
+                                  <span className="w-full border-t" />
+                                </div>
+                                <div className="relative flex justify-center text-xs uppercase">
+                                  <span className="bg-background px-2 text-muted-foreground">
+                                    Or
+                                  </span>
+                                </div>
+                              </div>
+
+                              {/* Link Option */}
+                              <div>
+                                <label className="text-sm font-medium mb-2 block">
+                                  External Link:
+                                </label>
+                                <Controller
+                                  name={`resources.${index}.link`}
+                                  control={form.control}
+                                  render={({ field, fieldState }) => (
+                                    <Field data-invalid={fieldState.invalid}>
+                                      <Input
+                                        {...field}
+                                        value={field.value || ""}
+                                        type="text"
+                                        placeholder="https://example.com/resource or /uploads/file.pdf"
+                                        aria-invalid={fieldState.invalid}
+                                        onChange={(e) => {
+                                          field.onChange(e);
+                                          handleResourceLinkChange(
+                                            index,
+                                            e.target.value
+                                          );
+                                        }}
+                                        disabled={
+                                          isSubmitting || !!resourceFiles[index]
+                                        }
+                                      />
+                                      <FieldDescription>
+                                        {resourceFiles[index]
+                                          ? "Clear the file above to use a link instead"
+                                          : "Enter a URL or relative path starting with '/'"}
+                                      </FieldDescription>
+                                      {fieldState.invalid && (
+                                        <FieldError
+                                          errors={[fieldState.error]}
+                                        />
+                                      )}
+                                    </Field>
+                                  )}
+                                />
+                              </div>
+                            </div>
+                            {!resourceFiles[index] &&
+                              (!form.watch(`resources.${index}.link`) ||
+                                !form
+                                  .watch(`resources.${index}.link`)
+                                  .trim()) && (
+                                <FieldDescription className="text-amber-600">
+                                  Either a file or a link must be provided for
+                                  this resource.
+                                </FieldDescription>
+                              )}
+                          </Field>
 
                           <Controller
                             name={`resources.${index}.description`}

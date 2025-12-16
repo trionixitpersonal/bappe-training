@@ -80,22 +80,25 @@ class SingleProgramWithCoursesList(ProgramPublicResponse):
         from_attrbutes = True
 
 class ProgramShortWithCourseList(ProgramShortResponse):
+    description: str
     course_list: List[CourseCardResponse] = []
     class Config:
         from_attributes = True
 
 
 class CourseDetailsPublicResponse(CourseCardResponse):
-    id: UUID
-    slug: str
-    title: str
+    # id: UUID
+    # slug: str
+    # title: str
     overview: str 
     video_tutorial_link: Optional[str]
     estimated_duration: str
-    total_lessons: int
+    # total_lessons: int
     instructor_name: str
-    thumbnail_url: Optional[str]
-    alt_text: Optional[str]
+    instructor_thumbnail_url: Optional[str]
+    instructor_bio: str
+    # thumbnail_url: Optional[str]
+    # alt_text: Optional[str]
     parts: List[PartShort] = []
     
     class Config:
@@ -203,6 +206,7 @@ async def find_courses_under_program(session:SessionDep):
             id= program.id,
             slug = program.slug,
             title = program.title,
+            description  = program.description,
             course_list = [
             CourseCardResponse(
             id = course.id,
@@ -221,7 +225,7 @@ async def find_courses_under_program(session:SessionDep):
 
     return program_list
 
-@router.get('/course-details', response_model=CourseDetailsPublicResponse)
+@router.get('/course-details/{course_id}', response_model=CourseDetailsPublicResponse)
 async def read_all_courses_list(
     course_id: UUID,
     session: SessionDep,
@@ -246,6 +250,8 @@ async def read_all_courses_list(
             overview = course.overview,
             total_lessons = course.total_lessons,
             instructor_name=course.instructor.name,
+            instructor_thumbnail_url = course.instructor.thumbnail_url,
+            instructor_bio = course.instructor.bio,
             video_tutorial_link = course.video_tutorial_link,
             estimated_duration = course.estimated_duration,
             thumbnail_url=course.thumbnail_url,

@@ -1,15 +1,13 @@
-import Header from '@/compoents/Header';
-import { Footer } from '@/compoents/Footer';
-import CookieConsent from '@/compoents/CookieConsent';
+import Header from "@/components/ui/Header";
+import { Footer } from "@/components/ui/Footer";
+import CookieConsent from "@/components/ui/CookieConsent";
 
 export default function PublicLayout({ children }) {
   return (
     <>
       <Header />
       <div className="box-border caret-transparent hidden"></div>
-      <main className="min-h-screen">
-        {children}
-      </main>
+      <main className="min-h-screen">{children}</main>
       <Footer />
       <div className="box-border caret-transparent"></div>
       <div className="box-border caret-transparent">
@@ -19,4 +17,3 @@ export default function PublicLayout({ children }) {
     </>
   );
 }
-

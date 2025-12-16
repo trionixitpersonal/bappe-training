@@ -1,10 +1,10 @@
 import { Hero } from "@/sections/Herosection";
-import { FeaturedLogos } from "@/compoents/FeaturedLogos";
+import { FeaturedLogos } from "@/components/ui/FeaturedLogos";
 import { CTASection } from "@/sections/OfferSection";
 import { PathSelector } from "@/sections/PathSelector";
 import { PressSection } from "@/sections/PressSection";
 import { SuccessStories } from "@/sections/SuccessStories";
-import MembershipCTA from "@/compoents/MembershipCTA";
+import MembershipCTA from "@/components/ui/MembershipCTA";
 import AdvancedPrograms from "@/sections/AdvancedPrograms";
 import StoriesCarousel from "@/sections/StoriesCarousel";
 import FAQ from "@/sections/FAQSection";
@@ -22,6 +22,19 @@ export default function Home() {
               {/* <FeaturedLogos /> */}
               <CTASection />
               {/* <PathSelector /> */}
+              <div className="flex flex-col max-w-7xl pl-4 pt-4 mx-auto mb-4 md:mb-6">
+                <p className="text-muted-foreground text-md mb-2">
+                  Begin your journey
+                </p>
+                <h2 className="text-xl md:text-5xl font-bold text-neutral-800 dark:text-neutral-200 font-sans mb-3 md:mb-4">
+                  A Better You
+                </h2>
+                <p className="text-muted-foreground text-sm">
+                  Grow your business, elevate your career, establish deep
+                  connections, uplift your health and more. Tell us your goals,
+                  and become a better you like never before.
+                </p>
+              </div>
               <CardsCarousel />
               <PressSection />
               <SuccessStories />

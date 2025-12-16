@@ -1,5 +1,5 @@
-import { VideoTestimonial } from "@/compoents/VideoTestimonial";
-import { TestimonialCard } from "@/compoents/TestimonialCard";
+import { VideoTestimonial } from "@/components/ui/VideoTestimonial";
+import { TestimonialCard } from "@/components/ui/TestimonialCard";
 
 export const PressSection = () => {
   return (
@@ -54,7 +54,9 @@ export const PressSection = () => {
               iconWidth="w-[82px]"
               iconHeight="h-[39px]"
               title={'"This app really did change my life."'}
-              description={'"I absolutely love, love, love this app, Mindvalley. I mean, it represents the intersection of technology, and also spirituality. Two things that people think are somewhat incongruous, but of course they\'re not. And this app really did change my life." - Zain Asher'}
+              description={
+                '"I absolutely love, love, love this app, Mindvalley. I mean, it represents the intersection of technology, and also spirituality. Two things that people think are somewhat incongruous, but of course they\'re not. And this app really did change my life." - Zain Asher'
+              }
             />
           </div>
         </div>

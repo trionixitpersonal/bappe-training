@@ -1,101 +1,134 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Carousel, Card } from "@/components/ui/apple-cards-carousel";
 
-export function CardsCarousel() {
-  const cards = data.map((card, index) => (
-    <Card key={card.src} card={card} index={index} />
+const base_url = process.env.NEXT_PUBLIC_API_BASE_URL;
+
+export function CardsCarousel({ noBottomPadding = false }) {
+  const [programs, setPrograms] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchPrograms = async () => {
+      try {
+        setIsLoading(true);
+        const response = await fetch(`${base_url}/public/read/programs`);
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch programs");
+        }
+
+        const data = await response.json();
+        setPrograms(data);
+      } catch (err) {
+        console.error("Error fetching programs:", err);
+        setError(err.message);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchPrograms();
+  }, []);
+
+  // Transform programs data to card format
+  const cards = programs.map((program, index) => (
+    <Card
+      key={program.id}
+      card={{
+        id: program.id,
+        slug: program.slug,
+        category: "Program",
+        title: program.title,
+        src: program.thumbnail_url,
+        alt: program.alt_text,
+        content: <ProgramContent program={program} />,
+      }}
+      index={index}
+    />
   ));
+
+  if (error) {
+    return (
+      <div className="w-full h-full py-20">
+        <div className="max-w-7xl mx-auto px-4 text-center">
+          <p className="text-red-500">Error loading programs: {error}</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="w-full h-full">
-      <div className="flex flex-col max-w-7xl pl-4 pt-4 mx-auto mb-4 md:mb-6">
-        <p className="text-muted-foreground text-md mb-2">Begin your journey</p>
-        <h2 className="text-xl md:text-5xl font-bold text-neutral-800 dark:text-neutral-200 font-sans mb-3 md:mb-4">
-          A Better You
-        </h2>
-        <p className="text-muted-foreground text-sm">
-          Grow your business, elevate your career, establish deep connections,
-          uplift your health and more. Tell us your goals, and become a better
-          you like never before.
-        </p>
-      </div>
-
-      <Carousel items={cards} />
+      {isLoading ? (
+        <div className="w-full py-20">
+          <div className="max-w-7xl mx-auto px-4">
+            <div className="flex gap-4 overflow-hidden">
+              {[...Array(5)].map((_, index) => (
+                <div
+                  key={index}
+                  className="h-80 w-56 md:h-[40rem] md:w-96 rounded-3xl bg-gray-200 animate-pulse shrink-0"
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      ) : programs.length > 0 ? (
+        <Carousel items={cards} noBottomPadding={noBottomPadding} />
+      ) : (
+        <div className="w-full py-20">
+          <div className="max-w-7xl mx-auto px-4 text-center">
+            <p className="text-muted-foreground">
+              No programs available at the moment.
+            </p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
 
-const DummyContent = () => {
+const ProgramContent = ({ program }) => {
   return (
-    <>
-      {[...new Array(3).fill(1)].map((_, index) => {
-        return (
+    <div className="bg-[#F5F5F7] dark:bg-neutral-800 p-8 md:p-14 rounded-3xl">
+      {/* Program Image */}
+      <div className="relative w-full aspect-video mb-6 rounded-2xl overflow-hidden">
+        <Image
+          src={program.thumbnail_url}
+          alt={program.alt_text || program.title}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
+          className="object-cover"
+        />
+      </div>
+
+      {/* Program Details */}
+      <div className="space-y-4">
+        <h3 className="text-2xl md:text-3xl font-bold text-neutral-800 dark:text-neutral-200">
+          {program.title}
+        </h3>
+
+        {program.description && (
           <div
-            key={"dummy-content" + index}
-            className="bg-[#F5F5F7] dark:bg-neutral-800 p-8 md:p-14 rounded-3xl mb-4"
+            className="text-neutral-600 dark:text-neutral-400 text-base md:text-lg prose prose-sm dark:prose-invert max-w-none"
+            dangerouslySetInnerHTML={{ __html: program.description }}
+          />
+        )}
+
+        {/* CTA Button */}
+        <div className="pt-4">
+          <Link
+            href={`/programs/${program.slug}`}
+            className="inline-block px-8 py-3 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 rounded-full font-semibold hover:opacity-90 transition-opacity duration-200"
           >
-            <p className="text-neutral-600 dark:text-neutral-400 text-base md:text-2xl font-sans max-w-3xl mx-auto">
-              <span className="font-bold text-neutral-700 dark:text-neutral-200">
-                The first rule of Apple club is that you boast about Apple club.
-              </span>{" "}
-              Keep a journal, quickly jot down a grocery list, and take amazing
-              class notes. Want to convert those notes to text? No problem.
-              Langotiya jeetu ka mara hua yaar is ready to capture every
-              thought.
-            </p>
-            <Image
-              src="/imgs/course_1.jpg"
-              alt="Macbook mockup from Aceternity UI"
-              height={500}
-              width={500}
-              className="md:w-1/2 md:h-1/2 h-full w-full mx-auto object-contain"
-            />
-          </div>
-        );
-      })}
-    </>
+            Learn More
+          </Link>
+        </div>
+      </div>
+    </div>
   );
 };
-
-const data = [
-  {
-    category: "Artificial Intelligence",
-    title: "You can do more with AI.",
-    src: "/imgs/course_1.jpg",
-    content: <DummyContent />,
-  },
-  {
-    category: "Productivity",
-    title: "Enhance your productivity.",
-    src: "/imgs/course_1.jpg",
-    content: <DummyContent />,
-  },
-  {
-    category: "Product",
-    title: "Launching the new Apple Vision Pro.",
-    src: "/imgs/course_1.jpg",
-    content: <DummyContent />,
-  },
-
-  {
-    category: "Product",
-    title: "Maps for your iPhone 15 Pro Max.",
-    src: "/imgs/course_1.jpg",
-    content: <DummyContent />,
-  },
-  {
-    category: "iOS",
-    title: "Photography just got better.",
-    src: "/imgs/course_1.jpg",
-    content: <DummyContent />,
-  },
-  {
-    category: "Hiring",
-    title: "Hiring for a Staff Software Engineer",
-    src: "/imgs/course_1.jpg",
-    content: <DummyContent />,
-  },
-];

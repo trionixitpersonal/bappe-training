@@ -1,4 +1,4 @@
-import { VideoPlayer } from "@/compoents/VideoPlayer";
+import { VideoPlayer } from "@/components/ui/VideoPlayer";
 import Link from "next/link";
 
 const HeroContent = () => {

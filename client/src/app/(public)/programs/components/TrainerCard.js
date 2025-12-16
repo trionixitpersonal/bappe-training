@@ -1,21 +1,42 @@
-export default function TrainerCard({ name, title, href }) {
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+
+export default function TrainerCard({
+  name,
+  bio,
+  href,
+  thumbnail_url,
+  alt_text,
+  priority,
+}) {
   return (
-    <div className="bg-white shadow-[rgba(89,94,103,0.07)_0px_5px_12px_0px,rgba(89,94,103,0.086)_0px_10px_30px_0px] box-border caret-transparent border border-zinc-200 overflow-hidden rounded-2xl border-solid">
-      <a href={href} className="box-border caret-transparent">
-        <div className="box-border caret-transparent">
-          <div className="box-border caret-transparent"></div>
-        </div>
-        <div className="box-border caret-transparent gap-x-2 flex pt-3 pb-4 px-3 md:pt-4 md:pb-6 md:px-4">
-          <div className="box-border caret-transparent gap-x-px grid grow gap-y-px">
-            <p className="box-border caret-transparent tracking-[0.25px] leading-5 font-grotesk_medium">
-              {name}
-            </p>
-            <p className="text-gray-600 text-xs box-border caret-transparent tracking-[0.35px] leading-4 font-grotesk_medium">
-              {title}
-            </p>
+    <div className="bg-white shadow-sm hover:shadow-md transition-shadow duration-300 border border-gray-200 overflow-hidden rounded-xl max-w-[290px] w-full">
+      <Link href={href} className="block group">
+        {/* Image Container */}
+        <AspectRatio ratio={1}>
+          <div className="relative w-full h-full overflow-hidden bg-gray-100">
+            <Image
+              src={thumbnail_url}
+              alt={alt_text || name}
+              fill
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 290px"
+              className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
+              priority={priority}
+            />
           </div>
+        </AspectRatio>
+
+        {/* Content Section */}
+        <div className="p-4">
+          <h3 className="text-lg font-semibold text-gray-900 mb-1 leading-tight">
+            {name}
+          </h3>
+          <p className="text-sm text-gray-600 leading-relaxed">{bio}</p>
         </div>
-      </a>
+      </Link>
     </div>
   );
 }
