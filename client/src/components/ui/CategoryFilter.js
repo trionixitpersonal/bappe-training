@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { UsersRound } from "lucide-react";
-import CourseCard from "../../../../components/ui/CourseCard";
+import CourseCard from "./CourseCard";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 

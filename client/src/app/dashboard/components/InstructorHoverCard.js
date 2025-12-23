@@ -8,23 +8,24 @@ import {
   HoverCardTrigger,
 } from "@/components/ui/hover-card";
 
-export function InstructorHoverCard() {
+export function InstructorHoverCard({
+  instructor_name,
+  instructor_thumbnail_url,
+}) {
   return (
     <HoverCard>
       <HoverCardTrigger asChild>
-        <Button variant="link">Instructor Name</Button>
+        <Button variant="link">{instructor_name}</Button>
       </HoverCardTrigger>
       <HoverCardContent className="w-80">
         <div className="flex justify-between gap-4">
           <Avatar>
-            <AvatarImage src="https://github.com/vercel.png" />
+            <AvatarImage src={instructor_thumbnail_url} />
             <AvatarFallback>VC</AvatarFallback>
           </Avatar>
           <div className="space-y-1">
-            <h4 className="text-sm font-semibold">@nextjs</h4>
-            <p className="text-sm">
-              The React Framework – created and maintained by @vercel.
-            </p>
+            <h4 className="text-sm font-semibold">{instructor_name}</h4>
+            <p className="text-sm">Industry Leader</p>
             <div className="text-muted-foreground text-xs">
               Joined December 2021
             </div>

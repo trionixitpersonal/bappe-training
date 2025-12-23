@@ -5,6 +5,7 @@ from typing import Annotated
 from datetime import timedelta, datetime, timezone
 import os
 from dotenv import load_dotenv
+import logging
 
 from util.db import SessionDep
 from util.dependency import  current_user
@@ -12,7 +13,10 @@ from util.security import get_password_hash, authenticate_user, create_access_to
 from models.sqlModels import User
 from models.userModels import UserPublic, UserLoginFromData, UserFormData
 
+from test.test import dummy_current_user
 
+
+logger = logging.getLogger(__name__)
 
 load_dotenv()
 
@@ -26,7 +30,7 @@ router = APIRouter(
     )
 
 @router.get('/me')
-async def user(current_user: Annotated[UserPublic, Depends(current_user)], session: SessionDep):
+async def user(current_user: Annotated[UserPublic, Depends(dummy_current_user)]):
     return current_user
 
 @router.post('/register', response_model=UserPublic)
@@ -119,6 +123,7 @@ async def login_for_access_token(
     plain_password = formData.password
     user = await authenticate_user(email, plain_password, session=session)
     print("user not found/error credentials") if not user else print("*user found")
+    print(f"DEBUG: Authenticated: {user}")
     
     #print(f"Debug after user authenticated: {if not user: print(""Such email is not found")}")
     if user is None:
@@ -164,11 +169,11 @@ async def login_for_access_token(
     response.set_cookie(
         key="user_session",
         value=access_token,
-        secure=True,
+        secure=False,  # Set to True in production with HTTPS
         httponly=True,
-        samesite="None",  # Changed from "Strict" for cross-site requests
+        samesite="none",  # Required for cross-origin requests (localhost:3000 -> localhost:8000)
         path="/",  # Explicitly set path
-        domain="127.0.0.1:8000",  # Added leading dot for subdomain access
+        # domain=None,  # Don't set domain for localhost
         expires=expires_str,
         # max_age=access_token_expire_minuites * 60,  # Alternative to expires
     )
@@ -181,47 +186,78 @@ async def login_for_access_token(
         "expires_in": expires_str
     }
 
-@router.post('/logout')
+@router.post('/logout', status_code=status.HTTP_200_OK)
 async def logout_user(
     response: Response,
-    user: Annotated[UserPublic, Depends(current_user)], # Requires an authenticated user to logout
+    user: Annotated[UserPublic, Depends(current_user)],
     session: SessionDep
 ):
+    """
+    Logout endpoint that:
+    1. Invalidates user's JWT tokens by incrementing token_version
+    2. Clears the session cookie from the client
+    
+    Args:
+        response: FastAPI Response object to manipulate cookies
+        user: Current authenticated user from JWT token
+        session: Database session dependency
+    
+    Returns:
+        dict: Success message
+        
+    Raises:
+        HTTPException: 404 if user not found, 500 for server errors
+    """
     try:
-        # 1. Invalidate the user's current token by incrementing their token_version
-        # This makes any existing JWTs for this user invalid for future requests.
-        db_user = session.exec(select(User).where(User.id == user.id)).first()
+        # Fetch user from database
+        db_user = session.exec(
+            select(User).where(User.id == user.id)
+        ).first()
+        
         if not db_user:
-            # This case should ideally not happen if current_user dependency works correctly,
-            # but it's a good safeguard.
+            logger.error(f"User {user.id} not found during logout")
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail="User not found in database."
+                detail="User not found"
             )
 
+        # Increment token version to invalidate all existing tokens
         db_user.token_version += 1
+        
+        # Commit the changes
         session.add(db_user)
         session.commit()
-        session.refresh(db_user) # Refresh to ensure the token_version is updated in the session
+        session.refresh(db_user)
+        
+        logger.info(f"User {user.id} logged out. Token version: {db_user.token_version}")
 
-        # 2. Clear the session cookie from the client's browser
-        # Ensure the cookie parameters match those used when setting the cookie during login
+        # Clear the session cookie - MUST match login cookie settings exactly
         response.delete_cookie(
             key="user_session",
-            secure=True,
-            httponly=True,
-            samesite="Strict",
+            path="/",                                    # Must match login
+            # domain=None,                                # Must match login
+            secure=False,                                   # Must match login
+            httponly=True,                                # Must match login
+            samesite="none",                                   # Must match login
         )
 
-        return {"message": "Logout successful"}
+        return {
+            "message": "Logout successful",
+            "status": "success"
+        }
 
-    except HTTPException as e:
-        # Re-raise any HTTPExceptions
-        raise e
+    except HTTPException:
+        # Re-raise HTTP exceptions (like 404)
+        raise
+        
     except Exception as e:
-        # Log the error for debugging
-        print(f"Error during logout: {e}")
+        # Log unexpected errors with full context
+        logger.exception(f"Unexpected error during logout for user {user.id}: {str(e)}")
+        
+        # Rollback any database changes
+        session.rollback()
+        
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="An error occurred during logout."
+            detail="An error occurred during logout"
         )

@@ -1,4 +1,4 @@
-import { CategoryFilter } from "../components/CategoryFilter";
+import { CategoryFilter } from "../../../../components/ui/CategoryFilter";
 
 export const ExploreCategorySection = () => {
   return (

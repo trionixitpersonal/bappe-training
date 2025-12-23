@@ -186,8 +186,9 @@ export default function CourseItem() {
             <section className="bg-gray-100 box-border caret-transparent min-h-fit">
               <span className="box-border caret-transparent hidden"></span>
               <StatsBar
+                course_slug={courseData.slug}
                 duration={courseData.estimated_duration}
-                enrollLink={`/enroll/${courseData.slug}`}
+                enrollLink={`${base_url}/user/enrollment/${courseData.id}`}
               />
             </section>
           </div>

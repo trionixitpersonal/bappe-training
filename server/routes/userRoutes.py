@@ -15,6 +15,8 @@ from models.userModels import UserPublic
 from util.dependency import  current_user
 from util.db import SessionDep 
 
+from test.test import dummy_current_user
+
 router = APIRouter(
     prefix="/user",
     tags=["user-action", ]
@@ -52,13 +54,13 @@ class LessonShort(LessonBase):
 
 class LessonNav(LessonBase):
     is_completed: bool
+    serial_no: Optional[int]
     
     class Config:
         from_attributes = True
 
 class ResourceModel(BaseModel):
     id: UUID
-    slug: str
     resource_type: ResourceTypeEnum
     title: str
     description: str
@@ -89,6 +91,7 @@ class PartShort(BaseModel):
         from_attributes = True
 
 class PartNav(PartBase):
+    duration: Optional[str]
     lessons: List[LessonNav]
     
     class Config:
@@ -114,6 +117,8 @@ class CourseDetailsPublicResponse(BaseModel):
     estimated_duration: str
     total_lessons: int
     instructor_name: str
+    instructor_thumbnail_url: Optional[str]
+    instructor_alt_text: str
     thumbnail_url: Optional[str]
     alt_text: Optional[str]
     parts: List[PartShort] = []
@@ -238,6 +243,8 @@ async def read_all_course_details(
         overview=course.overview,
         total_lessons=course.total_lessons,
         instructor_name=course.instructor.name,
+        instructor_thumbnail_url=course.instructor.thumbnail_url,
+        instructor_alt_text=course.instructor.alt_text,
         video_tutorial_link=course.video_tutorial_link,
         estimated_duration=course.estimated_duration,
         thumbnail_url=course.thumbnail_url,
@@ -274,7 +281,7 @@ async def read_all_course_details(
 @router.post('/enrollment/{course_id}', status_code=status.HTTP_201_CREATED)
 async def enroll_into_a_course(
     session: SessionDep,
-    user: Annotated[UserPublic, Depends(current_user)],
+    user: Annotated[UserPublic, Depends(dummy_current_user)],
     course_id: UUID
 ):
     find_course_statement = select(Course).where(Course.id == course_id)
@@ -312,7 +319,6 @@ async def enroll_into_a_course(
         course_id = course.id,
         total_lessons = course.total_lessons,
         status=EnrollmentStatusEnum.ACTIVE,
-        enrolled_at=datetime.now(timezone.utc)
     )
 
     course.total_enrollments += 1
@@ -329,11 +335,11 @@ async def enroll_into_a_course(
     )
 
 #Course sidebar
-@router.get('/sidebar/{course_id}', response_model=CourseNav, status_code=status.HTTP_200_OK)
+@router.get('/course/sidebar/{course_id}', response_model=CourseNav, status_code=status.HTTP_200_OK)
 async def get_course_nav(
     course_id: UUID,
     session: SessionDep,
-    user: Annotated[UserPublic, Depends(current_user)]
+    user: Annotated[UserPublic, Depends(dummy_current_user)]
 ):
     """
     Get course navigation sidebar with user's progress.
@@ -401,7 +407,8 @@ async def get_course_nav(
                 slug=lesson.slug,
                 title=lesson.title,
                 short_overview=lesson.short_overview,
-                is_completed=is_completed
+                is_completed=is_completed,
+                serial_no=lesson.serial_no
             )
             lessons_data.append(lesson_nav)
         
@@ -410,6 +417,7 @@ async def get_course_nav(
             part_number=part.part_number,
             title=part.title,
             level=part.level,
+            duration=part.duration,
             lessons=lessons_data
         )
         parts_data.append(part_nav)
@@ -427,30 +435,24 @@ async def get_course_nav(
     return course_nav
 
 #lesson details
+from sqlalchemy import exists, and_
+
 @router.get('/lesson-detail/{lesson_id}', response_model=LessonDetails, status_code=status.HTTP_200_OK)
 async def get_lesson_details(
     lesson_id: UUID,
     session: SessionDep,
-    user: Annotated[UserPublic, Depends(current_user)]
+    user: Annotated[UserPublic, Depends(dummy_current_user)]
 ):
     """
     Get detailed information about a specific lesson.
-    Super optimized - fetches only current user's bookmark/star.
+    Ultra-optimized using EXISTS queries.
     """
     
-    # Fetch lesson with resources and filter bookmarks/stars by current user
+    # Single query to get lesson with resources
     lesson_statement = (
         select(Lesson)
         .where(Lesson.id == lesson_id)
-        .options(
-            selectinload(Lesson.resources),
-            selectinload(Lesson.bookmarks).where(
-                LessonBookmark.user_id == user.id
-            ),
-            selectinload(Lesson.stars).where(
-                LessonStar.user_id == user.id
-            )
-        )
+        .options(selectinload(Lesson.resources))
     )
     
     result = await session.execute(lesson_statement)
@@ -476,17 +478,34 @@ async def get_lesson_details(
                 detail="You must be enrolled in this course to access this lesson"
             )
     
-    # Now bookmarks and stars will either be empty list or have 1 item
-    is_bookmarked = len(lesson.bookmarks) > 0
-    is_starred = len(lesson.stars) > 0
+    # Efficient boolean checks using EXISTS
+    bookmark_check = select(
+        exists().where(
+            and_(
+                LessonBookmark.lesson_id == lesson_id,
+                LessonBookmark.user_id == user.id
+            )
+        )
+    )
+    is_bookmarked = await session.scalar(bookmark_check)
     
-    # Build resources
+    star_check = select(
+        exists().where(
+            and_(
+                LessonStar.lesson_id == lesson_id,
+                LessonStar.user_id == user.id
+            )
+        )
+    )
+    is_starred = await session.scalar(star_check)
+    
+    # Build resources list
     resources_data = [
         ResourceModel(
             id=resource.id,
             resource_type=resource.resource_type,
             title=resource.title,
-            description=resource.description,
+            description=resource.description or "",
             link=resource.link,
             display_order=resource.display_order,
         )
@@ -500,12 +519,12 @@ async def get_lesson_details(
         title=lesson.title,
         short_overview=lesson.short_overview,
         main_content=lesson.main_content,
-        thumbnail_url=lesson.thumbnail_url,
-        alt_text=lesson.alt_text,
-        video_tutorial_link=lesson.video_tutorial_link,
-        video_duration_seconds=lesson.video_duration_seconds,
+        thumbnail_url=lesson.thumbnail_url or "",
+        alt_text=lesson.alt_text or "",
+        video_tutorial_link=lesson.video_tutorial_link or "",
+        video_duration_seconds=lesson.video_duration_seconds or 0,
         is_bookmarked=is_bookmarked,
-        is_starred=is_starred,
+        is_stared=is_starred,
         resources=resources_data
     )
 
@@ -516,7 +535,7 @@ async def get_lesson_details(
 async def mark_lesson_as_complete(
     lesson_id: UUID,
     session: SessionDep,
-    user: Annotated[UserPublic, Depends(current_user)]
+    user: Annotated[UserPublic, Depends(dummy_current_user)]
 ):
     """
     Mark a lesson as complete and update progress tracking.
@@ -625,7 +644,7 @@ async def mark_lesson_as_complete(
 async def bookmark_a_lesson(
     lesson_id: UUID,
     session: SessionDep,
-    user: Annotated[UserPublic, Depends(current_user)]
+    user: Annotated[UserPublic, Depends(dummy_current_user)]
 ):
     """
     Bookmark a lesson for later reference.
@@ -708,7 +727,7 @@ async def bookmark_a_lesson(
 async def star_a_lesson(
     lesson_id: UUID,
     session: SessionDep,
-    user: Annotated[UserPublic, Depends(current_user)]
+    user: Annotated[UserPublic, Depends(dummy_current_user)]
 ):
     """
     Star a lesson to mark it as favorite.
@@ -790,7 +809,7 @@ async def star_a_lesson(
             status_code=status.HTTP_200_OK)
 async def get_ongoing_courses(
     session: SessionDep,
-    user: Annotated[UserPublic, Depends(current_user)]
+    user: Annotated[UserPublic, Depends(dummy_current_user)]
 ):
     """
     Optimized version: Fetches all data in fewer queries.

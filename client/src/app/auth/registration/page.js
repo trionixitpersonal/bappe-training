@@ -1,25 +1,26 @@
 import Image from "next/image";
-import { GalleryVerticalEnd } from "lucide-react";
 
 import { SignupForm } from "@/components/signup-form";
 
+const base_url = process.env.NEXT_PUBLIC_API_BASE_URL;
+
 export default function SignupPage() {
   return (
-    <div className="grid min-h-svh lg:grid-cols-2">
-      <div className="flex flex-col gap-4 p-6 md:p-10">
-        <div className="flex flex-1 items-center justify-center">
+    <div className="grid h-full lg:grid-cols-2">
+      <div className="flex flex-col p-4 md:p-6 overflow-y-auto">
+        <div className="flex flex-1 items-center justify-center min-h-0">
           <div className="w-full max-w-xs">
             <SignupForm />
           </div>
         </div>
       </div>
-      <div className="bg-muted relative hidden lg:block">
+      <div className="bg-muted relative hidden lg:block h-full overflow-hidden">
         <Image
           width={450}
           height={550}
           src="/imgs/sign-up-bg.jpg"
           alt="Image"
-          className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
+          className="h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
         />
       </div>
     </div>
