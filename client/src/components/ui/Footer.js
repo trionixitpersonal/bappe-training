@@ -8,7 +8,7 @@ const FooterBottom = () => {
       <div className="box-border caret-transparent w-full">
         <div className="items-start box-border caret-transparent gap-x-2 grid row-end-3 row-start-2 grid-cols-none justify-start justify-items-start justify-self-auto gap-y-2 w-full md:row-end-auto md:row-start-auto md:grid-cols-[repeat(2,max-content)] md:justify-self-start">
           <div className="text-gray-800 text-xs box-border caret-transparent tracking-[0.5px] leading-4">
-            © 2025 Mindvalley, Inc.
+            © 2025 Bappe Training, Inc.
           </div>
           <div className="box-border caret-transparent flex justify-start leading-[8px]">
             <div className="box-border caret-transparent before:accent-auto before:caret-transparent before:text-neutral-900 before:text-base before:not-italic before:normal-nums before:font-normal before:tracking-[normal] before:leading-[8px] before:list-outside before:list-disc before:pointer-events-auto before:text-start before:indent-[0px] before:normal-case before:visible before:px-0 before:border-separate before:font-grotesk_regular before:md:text-zinc-500 before:md:text-sm before:md:tracking-[0.249999px] before:md:pl-2 before:md:pr-1 before:md:font-grotesk_medium after:accent-auto after:caret-transparent after:text-zinc-500 after:text-sm after:not-italic after:normal-nums after:font-normal after:tracking-[0.249999px] after:leading-[8px] after:list-outside after:list-disc after:pointer-events-auto after:text-start after:indent-[0px] after:normal-case after:visible after:pl-1 after:pr-2 after:border-separate after:font-grotesk_medium">
@@ -53,7 +53,7 @@ const FooterBottom = () => {
         <li className="relative box-border caret-transparent">
           <a
             href="https://www.facebook.com/mindvalley/?otag=top_navigation"
-            aria-label="Follow Mindvalley on Facebook"
+            aria-label="Follow Bappe Training on Facebook"
             className="box-border caret-transparent"
           >
             <img
@@ -66,7 +66,7 @@ const FooterBottom = () => {
         <li className="relative box-border caret-transparent pl-4">
           <a
             href="https://www.x.com/mindvalley/?otag=top_navigation"
-            aria-label="Follow Mindvalley on Twitter"
+            aria-label="Follow Bappe Training on Twitter"
             className="box-border caret-transparent"
           >
             <img
@@ -79,7 +79,7 @@ const FooterBottom = () => {
         <li className="relative box-border caret-transparent pl-4">
           <a
             href="https://www.instagram.com/mindvalley/?otag=top_navigation"
-            aria-label="Follow Mindvalley on Instagram"
+            aria-label="Follow Bappe Training on Instagram"
             className="box-border caret-transparent"
           >
             <img
@@ -92,7 +92,7 @@ const FooterBottom = () => {
         <li className="relative box-border caret-transparent pl-4">
           <a
             href="https://www.youtube.com/mindvalley/?otag=top_navigation"
-            aria-label="Watch Mindvalley on our Youtube Channel"
+            aria-label="Watch Bappe Training on our Youtube Channel"
             className="box-border caret-transparent"
           >
             <img
@@ -213,7 +213,7 @@ const FooterNav = () => {
           },
           {
             href: "https://www.mindvalley.com/u?otag=top_navigation",
-            text: "Mindvalley U",
+            text: "Bappe Training U",
           },
         ]}
       />
@@ -222,7 +222,7 @@ const FooterNav = () => {
         links={[
           {
             href: "https://www.youtube.com/playlist?list=PLFHRIp24awjX5F3qyiErThPC9FXQmOykt&otag=top_navigation",
-            text: "The Mindvalley Show",
+            text: "The Bappe Training Show",
           },
           {
             href: "https://www.instagram.com/mindvalley/?otag=top_navigation",
@@ -238,7 +238,7 @@ const FooterNav = () => {
           },
           {
             href: "https://www.youtube.com/channel/UCg3F5jxUrSvJQICen48cX4w?otag=top_navigation",
-            text: "Mindvalley YouTube",
+            text: "Bappe Training YouTube"
           },
         ]}
       />
@@ -259,7 +259,7 @@ const FooterNav = () => {
           },
           {
             href: "https://www.mindvalley.com/business?otag=top_navigation",
-            text: "Mindvalley Business",
+            text: "Bappe Training Business"
           },
         ]}
       />
@@ -268,7 +268,7 @@ const FooterNav = () => {
         links={[
           {
             href: "https://www.mindvalleystates.com/?otag=top_navigation",
-            text: "Mindvalley States",
+            text: "Bappe Training States"
           },
           {
             href: "https://www.mindvalley.com/lifebook?otag=top_navigation",
@@ -280,11 +280,11 @@ const FooterNav = () => {
           },
           {
             href: "https://www.mindvalley.com/certs?otag=top_navigation",
-            text: "Mindvalley Coach",
+            text: "Bappe Training Coach"
           },
           {
             href: "https://www.youtube.com/user/awesomenessfest?otag=top_navigation",
-            text: "Mindvalley Talks",
+            text: "Bappe Training Talks"
           },
         ]}
       />

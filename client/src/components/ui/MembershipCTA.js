@@ -4,7 +4,7 @@ export default function MembershipCTA() {
       <div className="box-border caret-transparent max-w-none min-h-fit w-full mx-auto px-4 md:max-w-[1200px] md:px-0">
         <div className="text-4xl box-border caret-transparent tracking-[0.25px] leading-[44px] min-h-fit text-center font-grotesk_medium md:text-6xl md:leading-[68px]">
           <h2 className="text-4xl box-border caret-transparent leading-[44px] md:text-6xl md:leading-[68px]">
-            Get 50% off Buppy Training Membership
+            Get 50% off Bappe Training Membership
           </h2>
         </div>
         <div className="text-gray-600 text-xl box-border caret-transparent tracking-[0.25px] leading-6 text-center mt-3 mb-5 font-grotesk_medium md:text-2xl md:tracking-[0.3px] md:leading-[30px] md:mt-4 md:mb-6">

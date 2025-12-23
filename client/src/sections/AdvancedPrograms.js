@@ -31,7 +31,7 @@ const Skeleton = () => (
 );
 const items = [
   {
-    title: "Buppy Training Mastery Degrees",
+    title: "Bappe Training Mastery Degrees",
     description: "Explore the birth of groundbreaking ideas and inventions.",
     // header: <Skeleton />,
     className: "md:col-span-2",
@@ -39,7 +39,7 @@ const items = [
     background: "/imgs/course_1.jpg",
   },
   {
-    title: "Become a Buppy Training Certified Coach",
+    title: "Become a Bappe Training Certified Coach",
     description: "Dive into the transformative power of technology.",
     // header: <Skeleton />,
     className: "md:col-span-1",
@@ -47,7 +47,7 @@ const items = [
     background: "/imgs/course_1.jpg",
   },
   {
-    title: "Explore Buppy Training events",
+    title: "Explore Bappe Training events",
     description: "Discover the beauty of thoughtful and functional design.",
     // header: <Skeleton />,
     className: "md:col-span-1",
@@ -74,7 +74,7 @@ export default function AdvancedPrograms() {
             Advanced programs
           </h2>
           <p className="text-4xl box-border caret-transparent leading-[44px] md:text-6xl md:leading-[68px]">
-            by Buppy Training
+            by Bappe Training
           </p>
         </div>
         <div className="text-gray-600 text-xl box-border caret-transparent tracking-[0.25px] leading-6 min-h-fit text-center mt-4 mb-6 font-grotesk_medium md:text-2xl md:tracking-[0.3px] md:leading-[30px] md:mt-6 md:mb-10">
@@ -99,18 +99,18 @@ export default function AdvancedPrograms() {
           ))}
         </BentoGrid>
         {/* <ProgramCard
-          topTitle="Mindvalley Mastery Degrees"
-          mainTitle="Mindvalley Mastery"
-          description="When regular education can't cope with hot, fast growing skills — Mindvalley is here to put you in the top 0.1% within 4 to 6 months."
+          topTitle="Bappe Training Mastery Degrees"
+          mainTitle="Bappe Training Mastery"
+          description="When regular education can't cope with hot, fast growing skills — Bappe Training is here to put you in the top 0.1% within 4 to 6 months."
           buttonText="Learn more"
           buttonHref="https://www.mindvalley.com/mastery?itm_source=mv.com&itm_campaign=evergreen&otag=mv.com_hp%2Ctop_navigation"
           imageUrl="https://storyblok-cdn.mindvalley.com/f/60579/2400x1080/0c8603616c/mvcom_advanced-programs_mastery.jpg?quality=60&auto=webp&dpr=1&width=1200"
           imageAlt="Put a good description of the photo here"
         />
         <ProgramCard
-          topTitle="Become a Mindvalley Certified Coach"
-          mainTitle="Mindvalley Coach"
-          description="Elevate your career with Mindvalley Certified Coach: meaningful work, lucrative opportunities, and flexible freedom. 6,000 new coaches trained annually. "
+          topTitle="Become a Bappe Training Certified Coach"
+          mainTitle="Bappe Training Coach"
+          description="Elevate your career with Bappe Training Certified Coach: meaningful work, lucrative opportunities, and flexible freedom. 6,000 new coaches trained annually. "
           buttonText="Become a coach"
           buttonHref="https://www.mindvalley.com/certs?itm_source=mv.com&itm_campaign=evergreen&otag=mv.com_hp%2Ctop_navigation"
           imageUrl="https://storyblok-cdn.mindvalley.com/f/60579/2400x1080/de0fce8749/mvcom_advanced-programs_certs.jpg?quality=60&auto=webp&dpr=1&width=1200"
@@ -118,9 +118,9 @@ export default function AdvancedPrograms() {
           imageContainerClassName="overflow-hidden rounded-b-2xl"
         />
         <ProgramCard
-          topTitle="Explore Mindvalley events"
-          mainTitle="Mindvalley events"
-          description="Embark on enchantment at Mindvalley's award-winning events, where connections, transformations, and wonders converge."
+          topTitle="Explore Bappe Training events"
+          mainTitle="Bappe Training events"
+          description="Embark on enchantment at Bappe Training's award-winning events, where connections, transformations, and wonders converge."
           buttonText="Learn more"
           buttonHref="https://www.mindvalley.com/events?itm_source=mv.com&itm_campaign=evergreen&otag=mv.com_hp%2Ctop_navigation"
           imageUrl="https://storyblok-cdn.mindvalley.com/f/60579/2400x1080/62927d47bc/mvcom_advanced-programs_events.jpg?quality=60&auto=webp&dpr=1&width=1200"

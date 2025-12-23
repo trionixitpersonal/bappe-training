@@ -56,7 +56,7 @@ export default function Home() {
                     <div className="text-gray-800 box-border caret-transparent tracking-[0.35px] min-h-fit text-center mt-1 mb-6 md:text-left md:mt-6 md:mb-8">
                       <p className="box-border caret-transparent text-center md:text-left">
                         Your next big breakthrough is just 20 minutes a day
-                        away. Experience Mindvalley's micro-learning methodology
+                        away. Experience Bappe Training's micro-learning methodology
                         with our annual or monthly plan.{" "}
                       </p>
                     </div>

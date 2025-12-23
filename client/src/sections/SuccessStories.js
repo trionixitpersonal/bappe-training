@@ -8,7 +8,7 @@ export const SuccessStories = () => {
         <div className="box-border caret-transparent block md:hidden">
           <img
             src="https://storyblok-cdn.mindvalley.com/f/60579/1125x694/c1804e2775/mvcom_hp_stories_mobile.jpg?quality=60&auto=webp&dpr=1&width=auto"
-            alt="Avatars of Mindvalley students"
+            alt="Avatars of Bappe Training students"
             className="aspect-[auto_375_/_231] box-border caret-transparent max-w-full w-full rounded-lg"
           />
         </div>
@@ -17,7 +17,7 @@ export const SuccessStories = () => {
         <div className="box-border caret-transparent hidden col-end-[span_12] col-start-[span_12] min-h-0 min-w-0 order-1 -ml-40 md:block md:col-end-[span_4] md:col-start-[span_4] md:min-h-[auto] md:min-w-[auto]">
           <img
             src="https://storyblok-cdn.mindvalley.com/f/60579/1010x1604/3ada6c5e24/mvcom_hp_stories_left.jpg?quality=60&auto=webp&dpr=1&width=523"
-            alt="Avatars of Mindvalley students"
+            alt="Avatars of Bappe Training students"
             className="aspect-[auto_544_/_864] box-border caret-transparent max-w-full w-full rounded-lg"
           />
         </div>
@@ -56,7 +56,7 @@ export const SuccessStories = () => {
         <div className="box-border caret-transparent hidden col-end-[span_12] col-start-[span_12] min-h-0 min-w-0 order-3 -mr-40 md:block md:col-end-[span_4] md:col-start-[span_4] md:min-h-[auto] md:min-w-[auto]">
           <img
             src="https://storyblok-cdn.mindvalley.com/f/60579/1192x1712/1c753e40c5/mvcom_hp_stories_right.jpg?quality=60&auto=webp&dpr=1&width=523"
-            alt="Avatars of Mindvalley students"
+            alt="Avatars of Bappe Training students"
             className="aspect-[auto_544_/_781] box-border caret-transparent max-w-full w-full rounded-lg"
           />
         </div>

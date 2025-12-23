@@ -121,7 +121,7 @@ const testimonials = [
     title:
       "I have grown so much as a speaker as well and feel so empowered with my path now",
     description:
-      "What a powerful transformation I've been through with Lisa! I can't thank Lisa and Mindvalley enough for creating such a beautiful Quest! There are so many incredible speaking tools we can learn from this Quest - from Verbal Highlighting, Care-frontation, Shaping a Story, to Master...",
+      "What a powerful transformation I've been through with Lisa! I can't thank Lisa and Bappe Training enough for creating such a beautiful Quest! There are so many incredible speaking tools we can learn from this Quest - from Verbal Highlighting, Care-frontation, Shaping a Story, to Master...",
     readMoreUrl:
       "https://stories.mindvalley.com/product/speak-inspire?otag=top_navigation",
     author: {
@@ -153,7 +153,7 @@ const testimonials = [
     title:
       "Overcoming my career blocks was the main reason I signed up for the course but it has helped in other areas of life too",
     description:
-      "Mindvalley has changed my life, I am so glad to have discovered these programs and so incredibly overjoyed to live my best life through the programs.",
+      "Bappe Training has changed my life, I am so glad to have discovered these programs and so incredibly overjoyed to live my best life through the programs.",
     readMoreUrl:
       "https://stories.mindvalley.com/product/silva?otag=top_navigation",
     author: {

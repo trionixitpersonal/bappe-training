@@ -28,7 +28,7 @@ export default function FAQ() {
                 rel="noopener noreferrer"
                 className="text-purple-700 box-border caret-transparent hover:underline transition-colors duration-200"
               >
-                https://support.buppy-training.com
+                https://support.bappe-training.com
               </a>
               and we’ll get back to you ASAP.{" "}
             </p>
@@ -42,10 +42,10 @@ export default function FAQ() {
             defaultValue="item-1"
           >
             <AccordionItem value="item-1">
-              <AccordionTrigger>What does Buppy Training do?</AccordionTrigger>
+              <AccordionTrigger>What does Bappe Training do?</AccordionTrigger>
               <AccordionContent className="flex flex-col gap-4 text-balance">
                 <p>
-                  Buppy Training is an online learning platform dedicated to
+                  Bappe Training is an online learning platform dedicated to
                   helping individuals unlock their full potential and live
                   extraordinary lives. At our core, we offer a wide range of
                   programs.
@@ -59,29 +59,29 @@ export default function FAQ() {
             </AccordionItem>
             <AccordionItem value="item-2">
               <AccordionTrigger>
-                How much does the Buppy Training Course cost?
+                How much does the Bappe Training Course cost?
               </AccordionTrigger>
               <AccordionContent className="flex flex-col gap-4 text-balance">
                 <p>
                   The courses are free to download and offers a selection of
                   complimentary content. However, to unlock the full library of
                   Quests, programs, meditations, and features, you'll need a
-                  Mindvalley Membership. Mindvalley offers both monthly and
+                  Bappe Training Membership. Bappe Training offers both monthly and
                   annual membership options, with the annual plan typically
-                  providing the best value. Specific pricing for the Mindvalley
+                  providing the best value. Specific pricing for the Bappe Training
                   app membership can vary, so it's always best to check the
-                  official Mindvalley website directly for the most current and
+                  official Bappe Training website directly for the most current and
                   accurate pricing details.
                 </p>
               </AccordionContent>
             </AccordionItem>
             <AccordionItem value="item-3">
               <AccordionTrigger>
-                What does Buppy Training Membership get you?
+                What does Bappe Training Membership get you?
               </AccordionTrigger>
               <AccordionContent className="flex flex-col gap-4 text-balance">
                 <p>
-                  unlocks access to Buppy Training&#39;s entire library of
+                  unlocks access to Bappe Training&#39;s entire library of
                   Quests – over 110 immersive programs taught by world-renowned
                   experts in personal growth, well-being, and professional
                   development. You&#39;ll also gain entry to our advanced AI
@@ -95,11 +95,11 @@ export default function FAQ() {
             </AccordionItem>
             <AccordionItem value="item-4">
               <AccordionTrigger>
-                Which Buppy Training program is best?
+                Which Bappe Training program is best?
               </AccordionTrigger>
               <AccordionContent className="flex flex-col gap-4 text-balance">
                 <p>
-                  The &quot;best&quot; Buppy Training program really depends on
+                  The &quot;best&quot; Bappe Training program really depends on
                   your personal goals and interests. With over 110 programs
                   covering areas like mind, body, soul, entrepreneurship, and
                   relationships, there&#39;s a perfect fit for everyone. To find
@@ -112,10 +112,10 @@ export default function FAQ() {
 
           {/* <div className="box-border caret-transparent">
             <FAQItem
-              question="What does Mindvalley do?"
+              question="What does Bappe Training do?"
               answer={
                 <p className="box-border caret-transparent">
-                  Mindvalley is an online learning platform dedicated to helping
+                  Bappe Training is an online learning platform dedicated to helping
                   individuals unlock their full potential and live extraordinary
                   lives. At our core, we offer a wide range of{" "}
                   <a
@@ -129,11 +129,11 @@ export default function FAQ() {
                   (&quot;Quests&quot;), specialized degrees (“Masteries”),
                   meditations, events, and coaching certifications across
                   various categories like personal growth, health and fitness,
-                  relationships, entrepreneurship, and spirituality. Through
+                  relationships, entrepreneurship, and spirituality.                   Through
                   world-class instructors and a unique learning methodology,
-                  Mindvalley aims to transform people&#39;s minds, bodies, and
+                  Bappe Training aims to transform people&#39;s minds, bodies, and
                   souls, fostering personal mastery and global impact.
-                  Essentially, what is Mindvalley? It&#39;s a platform for
+                  Essentially, what is Bappe Training? It&#39;s a platform for
                   accelerated personal and professional development.
                 </p>
               }
@@ -141,7 +141,7 @@ export default function FAQ() {
           </div>
           <div className="box-border caret-transparent">
             <FAQItem
-              question="How much does the Mindvalley app cost?"
+              question="How much does the Bappe Training app cost?"
               answer={
                 <p className="box-border caret-transparent">
                   The{" "}
@@ -151,16 +151,16 @@ export default function FAQ() {
                     rel="noopener noreferrer"
                     className="text-purple-700 box-border caret-transparent hover:underline transition-colors duration-200"
                   >
-                    Mindvalley app
+                    Bappe Training app
                   </a>{" "}
                   itself is free to download and offers a selection of
                   complimentary content. However, to unlock the full library of
                   Quests, programs, meditations, and features, you'll need a
-                  Mindvalley Membership. Mindvalley offers both monthly and
+                  Bappe Training Membership. Bappe Training offers both monthly and
                   annual membership options, with the annual plan typically
-                  providing the best value. Specific pricing for the Mindvalley
+                  providing the best value. Specific pricing for the Bappe Training
                   app membership can vary, so it's always best to check the
-                  official Mindvalley website directly for the most current and
+                  official Bappe Training website directly for the most current and
                   accurate pricing details.
                 </p>
               }
@@ -168,12 +168,12 @@ export default function FAQ() {
           </div>
           <div className="box-border caret-transparent">
             <FAQItem
-              question="How much does Mindvalley cost?"
+              question="How much does Bappe Training cost?"
               answer={
                 <p className="box-border caret-transparent">
                   For the most updated pricing details and to explore all the
-                  benefits of Mindvalley’s rich library of products, please
-                  visit the official Mindvalley website at{" "}
+                  benefits of Bappe Training's rich library of products, please
+                  visit the official Bappe Training website at{" "}
                   <a
                     href="http://mindvalley.com/?otag=top_navigation"
                     target="_blank"
@@ -184,15 +184,15 @@ export default function FAQ() {
                   </a>
                   . The Membership (subscription) gives you unlimited access to
                   all our programs (Quests), meditations, and communities. Apart
-                  from the Membership, Mindvalley offers specialized degrees
-                  (called “Mastery”) and coaching certifications.
+                  from the Membership, Bappe Training offers specialized degrees
+                  (called "Mastery") and coaching certifications.
                 </p>
               }
             />
           </div>
           <div className="box-border caret-transparent">
             <FAQItem
-              question="What does Mindvalley Membership get you?"
+              question="What does Bappe Training Membership get you?"
               answer={
                 <p className="box-border caret-transparent">
                   <a
@@ -201,9 +201,9 @@ export default function FAQ() {
                     rel="noopener noreferrer"
                     className="text-purple-700 box-border caret-transparent hover:underline transition-colors duration-200"
                   >
-                    Mindvalley Membership
+                    Bappe Training Membership
                   </a>{" "}
-                  unlocks access to Mindvalley&#39;s entire library of Quests –
+                  unlocks access to Bappe Training&#39;s entire library of Quests –
                   over 110 immersive programs taught by world-renowned experts
                   in personal growth, well-being, and professional development.
                   You&#39;ll also gain entry to our advanced AI coach, global
@@ -218,10 +218,10 @@ export default function FAQ() {
           </div>
           <div className="box-border caret-transparent">
             <FAQItem
-              question="Which Mindvalley program is best?"
+              question="Which Bappe Training program is best?"
               answer={
                 <p className="box-border caret-transparent">
-                  The &quot;best&quot; Mindvalley program really depends on your
+                  The &quot;best&quot; Bappe Training program really depends on your
                   personal goals and interests. With over 110 programs covering
                   areas like mind, body, soul, entrepreneurship, and
                   relationships, there&#39;s a perfect fit for everyone. To find
@@ -236,7 +236,7 @@ export default function FAQ() {
                     Life Mastery Score quiz
                   </a>{" "}
                   to discover programs tailored to your specific needs. Once
-                  you&#39;ve chosen, you&#39;ll use your Mindvalley login to
+                  you&#39;ve chosen, you&#39;ll use your Bappe Training login to
                   access all your transformative content.
                 </p>
               }
@@ -244,10 +244,10 @@ export default function FAQ() {
           </div>
           <div className="box-border caret-transparent">
             <FAQItem
-              question="Who is CEO of Mindvalley?"
+              question="Who is CEO of Bappe Training?"
               answer={
                 <p className="box-border caret-transparent">
-                  The CEO of Mindvalley is{" "}
+                  The CEO of Bappe Training is{" "}
                   <a
                     href="https://www.mindvalley.com/trainers/vishen?otag=top_navigation"
                     target="_blank"
@@ -257,10 +257,10 @@ export default function FAQ() {
                     Vishen Lakhiani
                   </a>
                   . He is also the founder of the company. Vishen started
-                  Mindvalley with a vision to revolutionize education and
+                  Bappe Training with a vision to revolutionize education and
                   personal growth, offering programs that cover a wide range of
                   topics from mindfulness and meditation to entrepreneurship and
-                  fitness. Under his leadership, Mindvalley has grown into a
+                  fitness. Under his leadership, Bappe Training has grown into a
                   global learning platform empowering millions of people
                   worldwide.
                 </p>

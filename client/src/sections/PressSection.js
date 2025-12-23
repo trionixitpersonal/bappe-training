@@ -21,7 +21,7 @@ export const PressSection = () => {
             <div className="box-border caret-transparent min-h-fit text-center w-full mb-8 mx-auto md:w-4/5 md:mb-16">
               <p className="box-border caret-transparent">
                 From leading media platforms like CNN, CBS to influential voices
-                like Jay Shetty and Impact Theory, Mindvalley is recognized
+                like Jay Shetty and Impact Theory, Bappe Training is recognized
                 worldwide for empowering people to transform their mind, body,
                 and soul—unlocking their fullest potential and leading
                 extraordinary lives.
@@ -43,8 +43,8 @@ export const PressSection = () => {
               iconAlt="Icon"
               iconWidth="w-[127px]"
               iconHeight="h-[37px]"
-              title="Mindvalley brings together cutting-edge technology and timeless wisdom"
-              description="Featured globally in Apple Stores, Mindvalley brings together cutting-edge technology and timeless wisdom, offering you tools to master meditation, relationships, fitness, and even life's biggest challenges."
+              title="Bappe Training brings together cutting-edge technology and timeless wisdom"
+              description="Featured globally in Apple Stores, Bappe Training brings together cutting-edge technology and timeless wisdom, offering you tools to master meditation, relationships, fitness, and even life's biggest challenges."
             />
             <TestimonialCard
               imageUrl="https://storyblok-cdn.mindvalley.com/f/60579/1944x864/5550a0ad1c/card-cnn.webp?quality=60&auto=webp&dpr=1&width=486"
@@ -55,7 +55,7 @@ export const PressSection = () => {
               iconHeight="h-[39px]"
               title={'"This app really did change my life."'}
               description={
-                '"I absolutely love, love, love this app, Mindvalley. I mean, it represents the intersection of technology, and also spirituality. Two things that people think are somewhat incongruous, but of course they\'re not. And this app really did change my life." - Zain Asher'
+                '"I absolutely love, love, love this app, Bappe Training. I mean, it represents the intersection of technology, and also spirituality. Two things that people think are somewhat incongruous, but of course they\'re not. And this app really did change my life." - Zain Asher'
               }
             />
           </div>

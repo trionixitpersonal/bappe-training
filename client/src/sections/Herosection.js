@@ -6,7 +6,7 @@ const HeroContent = () => {
     <div className="relative text-white box-border caret-transparent max-w-none min-h-fit text-center w-full mx-auto pt-20 px-4 md:max-w-[1200px] md:w-[83.3333%] md:px-0">
       <div className="text-5xl font-bold box-border caret-transparent tracking-[0.25px] leading-[56px] min-h-fit mb-3 font-grotesk_bold md:text-7xl md:leading-[80px] md:mb-5">
         <h1 className="text-5xl box-border caret-transparent leading-[56px] md:text-7xl md:leading-[80px]">
-          Welcome to Buppy Training
+          Welcome to Bappe Training
         </h1>
       </div>
       <div className="text-gray-300 text-xl box-border caret-transparent tracking-[0.25px] leading-6 min-h-fit font-grotesk_medium md:text-2xl md:tracking-[0.3px] md:leading-[30px]">

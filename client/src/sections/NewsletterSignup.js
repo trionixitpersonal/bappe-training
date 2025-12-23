@@ -93,12 +93,12 @@ export default function NewsletterSignup() {
               <div className="absolute items-center box-border caret-transparent grid grid-cols-[repeat(1,minmax(0px,1fr))] gap-y-2 z-20 px-4 py-5 bottom-0 inset-x-0">
                 <div className="box-border caret-transparent min-h-0 min-w-0 mx-auto md:min-h-[auto] md:min-w-[auto]">
                   <h1 className="scroll-m-20 text-center text-4xl font-extrabold tracking-tight text-balance text-white">
-                    Buppy
+                    Bappe
                   </h1>
                 </div>
                 <div className="text-white text-xs box-border caret-transparent tracking-[0.35px] leading-4 min-h-fit min-w-0 text-center font-grotesk_medium md:min-w-[auto]">
                   <p className="box-border caret-transparent tracking-[0.25px] md:tracking-[0.35px]">
-                    Founder and CEO of Mindvalley
+                    Founder and CEO of Bappe Training
                   </p>
                 </div>
               </div>
@@ -107,7 +107,7 @@ export default function NewsletterSignup() {
                   width={400}
                   height={400}
                   src="/imgs/head-shot_1.jpg"
-                  alt="Founder and CEO of Buppy Training"
+                  alt="Founder and CEO of Bappe Training"
                   className="box-border caret-transparent max-w-full w-full rounded-2xl"
                 />
               </div>
@@ -128,7 +128,7 @@ export default function NewsletterSignup() {
             <div className="text-gray-800 box-border caret-transparent tracking-[0.35px] min-h-fit my-4 md:mt-6 md:mb-12">
               <p className="box-border caret-transparent">
                 <span className="box-border caret-transparent">
-                  Welcome to Mindvalley Daily. We'll send you the latest
+                  Welcome to Bappe Training Daily. We'll send you the latest
                   breakthroughs in personal growth, performance, and
                   transformation—straight to your inbox
                 </span>
