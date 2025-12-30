@@ -5,13 +5,6 @@ const nextConfig = {
   crossOrigin: "use-credentials",
   output: "standalone",
 
-  // Configure Turbopack to resolve path aliases - use simple @ alias
-  turbopack: {
-    resolveAlias: {
-      "@": "./src",
-    },
-  },
-
   images: {
     remotePatterns: [
       {
