@@ -5,6 +5,13 @@ const nextConfig = {
   crossOrigin: "use-credentials",
   output: "standalone",
 
+  // Turbopack path alias configuration for Docker builds
+  turbopack: {
+    resolveAlias: {
+      "@": "./src",
+    },
+  },
+
   images: {
     remotePatterns: [
       {
