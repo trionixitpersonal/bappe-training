@@ -65,7 +65,7 @@ app.include_router(localAuth.router)
 app.include_router(googleAuth.router)
 app.include_router(publicRoutes.router)
 
-app.mount("/static", StaticFiles(directory="static"), name="static")
+# app.mount("/static", StaticFiles(directory="static"), name="static")
 
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(request: Request, exc: RequestValidationError):
