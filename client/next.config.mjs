@@ -14,6 +14,8 @@ const nextConfig = {
       "@/hooks": "./src/hooks",
       "@/contexts": "./src/contexts",
       "@/sections": "./src/sections",
+      "@/app": "./src/app",
+      "@": "./src",
     },
   },
 
