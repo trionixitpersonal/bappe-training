@@ -5,16 +5,9 @@ const nextConfig = {
   crossOrigin: "use-credentials",
   output: "standalone",
 
-  // Configure Turbopack to resolve path aliases explicitly using relative paths
+  // Configure Turbopack to resolve path aliases - use simple @ alias
   turbopack: {
     resolveAlias: {
-      "@/lib/utils": "./src/lib/utils.js",
-      "@/lib": "./src/lib",
-      "@/components": "./src/components",
-      "@/hooks": "./src/hooks",
-      "@/contexts": "./src/contexts",
-      "@/sections": "./src/sections",
-      "@/app": "./src/app",
       "@": "./src",
     },
   },
