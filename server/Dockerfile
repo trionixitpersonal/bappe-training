@@ -13,14 +13,14 @@ RUN apt-get update && apt-get install -y \
 # Install UV
 RUN pip install --no-cache-dir uv
 
-# Copy dependency files
-COPY pyproject.toml uv.lock ./
+# Copy dependency files (from server directory when using root context)
+COPY server/pyproject.toml server/uv.lock ./
 
 # Install dependencies using UV
 RUN uv sync --frozen --no-dev
 
-# Copy application code
-COPY . .
+# Copy application code (from server directory)
+COPY server/ .
 
 # Create resource directory for shared volume
 RUN mkdir -p /app/resource/images /app/resource/resources

@@ -1,10 +1,10 @@
-version: '3.8'
+version: "3.8"
 
 services:
   backend:
     build:
-      context: ./server
-      dockerfile: Dockerfile
+      context: . # Root context for Dokploy compatibility
+      dockerfile: server/Dockerfile # Full path to backend Dockerfile
     container_name: buppy-backend
     ports:
       - "8000:8000"
@@ -22,8 +22,8 @@ services:
 
   frontend:
     build:
-      context: ./client
-      dockerfile: Dockerfile
+      context: . # Root context for Dokploy compatibility
+      dockerfile: client/Dockerfile # Full path to frontend Dockerfile
     container_name: buppy-frontend
     ports:
       - "3000:3000"
@@ -37,7 +37,15 @@ services:
       - backend
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000"]
+      test:
+        [
+          "CMD",
+          "wget",
+          "--quiet",
+          "--tries=1",
+          "--spider",
+          "http://localhost:3000",
+        ]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -46,4 +54,3 @@ services:
 volumes:
   shared-resource:
     driver: local
-

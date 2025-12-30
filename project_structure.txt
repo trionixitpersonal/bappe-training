@@ -1,0 +1,166 @@
+buppy-training/
+├── client/
+│   ├── components.json
+│   ├── Dockerfile
+│   ├── eslint.config.mjs
+│   ├── jsconfig.json
+│   ├── next.config.mjs
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── postcss.config.mjs
+│   ├── public/
+│   │   ├── file.svg
+│   │   ├── globe.svg
+│   │   ├── next.svg
+│   │   ├── vercel.svg
+│   │   ├── window.svg
+│   │   ├── imgs/
+│   │   │   ├── 3740-174173800_small.mp4
+│   │   │   ├── Bappe_Potrait.jpeg
+│   │   │   ├── certificate_1.png
+│   │   │   ├── certificate.png
+│   │   │   ├── Community.jpg
+│   │   │   ├── course_1.jpg
+│   │   │   ├── dashboard.png
+│   │   │   ├── Degrees.jpg
+│   │   │   ├── head-shot_1.jpg
+│   │   │   ├── head-shot_2.jpg
+│   │   │   ├── head-shot_3.jpg
+│   │   │   ├── head-shot_4.jpg
+│   │   │   ├── head-shot_5.jpg
+│   │   │   ├── head-shot_6.jpg
+│   │   │   ├── nv-logo.png
+│   │   │   ├── sign-in-cover.jpg
+│   │   │   ├── sign-up-bg.jpg
+│   │   │   ├── success_stories_2.webp
+│   │   │   ├── success_stories.avif
+│   │   │   ├── thumbnail_1.jpg
+│   │   │   ├── thumbnail.jpg
+│   │   │   └── videos/
+│   │   │       ├── all-program-promossion.mp4
+│   │   │       └── bappe-training-into.mp4
+│   │   └── mobile UI/
+│   │       ├── case_studies.png
+│   │       ├── faq_section.png
+│   │       ├── footer.png
+│   │       ├── growth_section.png
+│   │       ├── header.png
+│   │       ├── Hero_Section.png
+│   │       ├── journey_section.png
+│   │       ├── language_select_card.png
+│   │       ├── membership_section.png
+│   │       ├── nv-logo.png
+│   │       ├── offer_section.png
+│   │       ├── platform_section.png
+│   │       ├── podcast_section..png
+│   │       ├── Press_card.png
+│   │       ├── press_section_1.png
+│   │       ├── programs_card.png
+│   │       ├── programs_section.png
+│   │       ├── story_section.png
+│   │       ├── subscription_card.png
+│   └── src/
+│       ├── app/
+│       │   ├── (public)/
+│       │   │   ├── course-details/
+│       │   │   │   └── [slug]/
+│       │   │   ├── events/
+│       │   │   ├── layout.js
+│       │   │   ├── page.js
+│       │   │   └── programs/
+│       │   ├── admin/
+│       │   │   ├── create/
+│       │   │   ├── globals.css
+│       │   │   ├── layout.js
+│       │   │   └── page.js
+│       │   ├── auth/
+│       │   ├── dashboard/
+│       │   ├── favicon.ico
+│       │   ├── globals.css
+│       │   └── layout.js
+│       ├── components/
+│       │   ├── animate-ui/
+│       │   │   ├── components/
+│       │   │   └── primitives/
+│       │   ├── app-sidebar.jsx
+│       │   ├── login-form.jsx
+│       │   ├── nav-main.jsx
+│       │   ├── nav-projects.jsx
+│       │   ├── nav-user.jsx
+│       │   ├── providers.jsx
+│       │   ├── signup-form.jsx
+│       │   ├── team-switcher.jsx
+│       │   └── ui/
+│       ├── contexts/
+│       │   ├── LessonContext.js
+│       │   └── user-context.jsx
+│       ├── data/
+│       │   ├── course.json
+│       │   └── globe.json
+│       ├── hooks/
+│       │   ├── use-media-query.js
+│       │   ├── use-mobile.js
+│       │   └── use-outside-click.jsx
+│       ├── lib/
+│       │   ├── colors.js
+│       │   └── utils.js
+│       └── sections/
+│           ├── AdvancedPrograms.js
+│           ├── CardsCarousel.js
+│           ├── DeviceShowcase.js
+│           ├── FAQSection.js
+│           ├── Herosection.js
+│           ├── ImmersiveExperiences.js
+│           ├── NewsletterSignup.js
+│           ├── OfferSection.js
+│           ├── PathSelector.js
+│           ├── PressSection.js
+│           ├── ProgramsGrid.js
+│           ├── StoriesCarousel.js
+│           └── SuccessStories.js
+├── server/
+│   ├── alembic/
+│   │   ├── versions/
+│   │   ├── env.py
+│   │   ├── README
+│   │   └── script.py.mako
+│   ├── alembic.ini
+│   ├── Dockerfile
+│   ├── main.py
+│   ├── models/
+│   │   ├── courseModels.py
+│   │   ├── lessonModels.py
+│   │   ├── programModels.py
+│   │   ├── sqlModels.py
+│   │   ├── tokenModels.py
+│   │   └── userModels.py
+│   ├── os
+│   ├── pyproject.toml
+│   ├── README.md
+│   ├── routes/
+│   │   ├── adminRoutes.py
+│   │   ├── auth/
+│   │   │   ├── googleAuth.py
+│   │   │   └── localAuth.py
+│   │   ├── createRoutes.py
+│   │   ├── publicRoutes.py
+│   │   ├── readRouter.py
+│   │   └── userRoutes.py
+│   ├── static/
+│   │   ├── images/
+│   │   └── resources/
+│   ├── test/
+│   │   └── test.py
+│   ├── util/
+│   │   ├── db.py
+│   │   ├── dependency.py
+│   │   ├── envLoader.py
+│   │   ├── logger.py
+│   │   ├── middleware.py
+│   │   ├── security.py
+│   │   └── uploadFile.py
+│   └── uv.lock
+├── docker-compose.yml
+├── DEPLOYMENT.md
+├── josn.json
+└── README.md
