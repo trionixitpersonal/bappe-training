@@ -48,7 +48,11 @@ app = FastAPI(lifespan=lifespan)
 origins = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
-]
+    "https://bappetraining.com/",
+    "http://bappetraining.com/",
+    "www.bappetraining.com/",
+    "bappetraining.com/"
+,]
 
 app.add_middleware(
     CORSMiddleware,
@@ -65,7 +69,7 @@ app.include_router(localAuth.router)
 app.include_router(googleAuth.router)
 app.include_router(publicRoutes.router)
 
-# app.mount("/static", StaticFiles(directory="static"), name="static")
+app.mount("/static", StaticFiles(directory="/app/resource"), name="static")
 
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(request: Request, exc: RequestValidationError):

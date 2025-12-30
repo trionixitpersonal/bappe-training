@@ -3,6 +3,7 @@ const nextConfig = {
   /* config options here */
   reactCompiler: true,
   crossOrigin: "use-credentials",
+  output: "standalone",
 
   images: {
     remotePatterns: [
