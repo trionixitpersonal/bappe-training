@@ -3,9 +3,9 @@ import uuid
 from fastapi import UploadFile, HTTPException
 
 # Base directory for static files (mounted at /static in FastAPI)
-BASE_STATIC_DIR = "static"
+BASE_STATIC_DIR = "/app/resource"
 
-ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".pdf"}
+ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".pdf", ".mp4"}
 
 def is_allowed_file(filename: str) -> bool:
     _, ext = os.path.splitext(filename.lower())
