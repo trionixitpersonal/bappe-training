@@ -17,10 +17,11 @@ RUN npm run build
 FROM python:3.11-slim AS backend-deps
 WORKDIR /app
 
-# Install system dependencies
+# Install system dependencies (including PostgreSQL dev libraries for psycopg2)
 RUN apt-get update && apt-get install -y \
     build-essential \
     curl \
+    libpq-dev \
     && rm -rf /var/lib/apt/lists/*
 
 # Install UV
