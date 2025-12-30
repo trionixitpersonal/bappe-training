@@ -1,16 +1,14 @@
 # Dokploy Deployment Guide
 
-This guide explains how to deploy the Buppy Training project on Dokploy.
+This guide explains how to deploy the Buppy Training project on Dokploy as a **single service**.
 
 ## Project Structure
 
-The project consists of two main services:
+The project consists of two main services that run together in a single container:
 - **Frontend**: Next.js application in `client/` directory
 - **Backend**: FastAPI application in `server/` directory
 
-## Dokploy Configuration
-
-### For Each Service (Frontend & Backend)
+## Dokploy Configuration (Single Service)
 
 When creating a new application in Dokploy, configure the following:
 
@@ -18,16 +16,15 @@ When creating a new application in Dokploy, configure the following:
 - Select **Dockerfile**
 
 #### 2. Docker File Path
-- **Frontend**: `client/Dockerfile`
-- **Backend**: `server/Dockerfile`
+- Set to `Dockerfile` (root-level Dockerfile)
+- This Dockerfile builds and runs both frontend and backend together
 
 #### 3. Docker Context Path
 - Set to `.` (root of the project)
 - This allows Docker to access both `client/` and `server/` directories
 
-#### 4. Docker Build Stage (Optional)
-- **Frontend**: Leave blank or specify `runner` (for multi-stage build)
-- **Backend**: Leave blank (single-stage build)
+#### 4. Docker Build Stage
+- Leave blank (the root Dockerfile handles multi-stage builds internally)
 
 ## Docker Compose Configuration
 
@@ -62,32 +59,24 @@ NEXT_PUBLIC_API_BASE_URL=http://backend:8000
 
 ## Deployment Steps
 
-1. **Prepare Environment Files**
-   - Ensure `.env` files are configured in their respective directories
-   - Or configure environment variables directly in Dokploy UI
+1. **Prepare Environment Variables**
+   - Configure environment variables in Dokploy UI or use `.env` files
+   - **Backend variables**: Database URL, JWT secrets, etc. (from `server/.env`)
+   - **Frontend variables**: `NEXT_PUBLIC_API_BASE_URL=http://localhost:8000` (or your backend URL)
+   - Note: In single-container deployment, frontend connects to backend via `localhost:8000`
 
-2. **Create Backend Service in Dokploy**
-   - Build Type: Dockerfile
-   - Docker File: `server/Dockerfile`
-   - Docker Context Path: `.`
-   - Port: `8000`
-   - Add environment variables or mount `.env` file
+2. **Create Single Service in Dokploy**
+   - **Build Type**: Dockerfile
+   - **Docker File**: `Dockerfile` (root-level)
+   - **Docker Context Path**: `.` (root of project)
+   - **Port**: `3000` (frontend port - main entry point)
+   - **Additional Ports**: `8000` (backend port - for API access if needed)
+   - Add all required environment variables
 
-3. **Create Frontend Service in Dokploy**
-   - Build Type: Dockerfile
-   - Docker File: `client/Dockerfile`
-   - Docker Context Path: `.`
-   - Port: `3000`
-   - Add environment variables or mount `.env.production` file
-   - Ensure `NEXT_PUBLIC_API_BASE_URL` points to your backend service
-
-4. **Configure Networking**
-   - Ensure both services are on the same Docker network
-   - Frontend should be able to reach backend using service name `backend` or the configured hostname
-
-5. **Deploy**
+3. **Deploy**
    - Click **Save** in Dokploy UI
    - Monitor the build logs
+   - The container will start both services automatically using supervisord
    - Check health endpoints once deployed
 
 ## Health Checks
@@ -97,10 +86,15 @@ NEXT_PUBLIC_API_BASE_URL=http://backend:8000
 
 ## Notes
 
-- The Dockerfiles have been updated to work with root context
+- **Single Service Deployment**: Both frontend and backend run in one container using supervisord
+- **Root Dockerfile**: The root `Dockerfile` handles building both services and running them together
+- **Port Configuration**: 
+  - Frontend is accessible on port `3000` (main entry point)
+  - Backend API is accessible on port `8000`
+- **Process Management**: Supervisord manages both services and automatically restarts them if they crash
+- **Environment Variables**: Frontend connects to backend via `localhost:8000` within the container
 - A `.dockerignore` file is included to optimize build context
 - Both services use multi-stage builds for optimized production images
-- Shared volume `shared-resource` is used for file sharing between services
 
 ## Troubleshooting
 
