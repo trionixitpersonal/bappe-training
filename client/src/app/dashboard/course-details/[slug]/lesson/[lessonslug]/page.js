@@ -1,11 +1,11 @@
 "use client";
-
+import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
+import { useParams } from "next/navigation";
+import { useLessonContext } from "@/contexts/LessonContext";
 // import VideoPlayerLesson from "../../../../components/VideoPlayer";
 import { ToggleGroupSpacing } from "@/components/ui/ToggleGroupSpacing";
-
-import { useLessonContext } from "@/contexts/LessonContext";
-import { useEffect, useState } from "react";
+import ContentView from "@/app/dashboard/components/ContentView";
 
 const base_url = process.env.NEXT_PUBLIC_API_BASE_URL;
 
@@ -23,9 +23,12 @@ export default function LessonDetails() {
   const [isLessonDetails, setIsLessonDetails] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
+  const params = useParams();
+
+  const lessonID = params.lessonslug;
 
   useEffect(() => {
-    if (!isActiveLessonId) return;
+    if (!lessonID) return;
 
     const fetchLessonDetails = async () => {
       setIsLoading(true);
@@ -33,7 +36,7 @@ export default function LessonDetails() {
 
       try {
         const response = await fetch(
-          `${base_url}/user/lesson-detail/${isActiveLessonId}`,
+          `${base_url}/user/lesson-detail/${lessonID}`,
           {
             method: "GET",
             credentials: "include",
@@ -44,7 +47,9 @@ export default function LessonDetails() {
         );
 
         if (!response.ok) {
-          throw new Error(`Failed to fetch lesson details: ${response.status}`);
+          throw new Error(
+            `Failed to fetch lesson details: ${response.status} ${response.statusText}`
+          );
         }
 
         const lessonDetails = await response.json();
@@ -58,7 +63,7 @@ export default function LessonDetails() {
     };
 
     fetchLessonDetails();
-  }, [isActiveLessonId]);
+  }, [lessonID]);
 
   if (isLoading) {
     return (
@@ -98,8 +103,6 @@ export default function LessonDetails() {
             <ToggleGroupSpacing />
           </div>
         </div>
-
-        {/* Video Player */}
         {/* Video Player */}
         {isLessonDetails.video_tutorial_link && (
           <div className="mb-8 rounded-lg overflow-hidden shadow-md">

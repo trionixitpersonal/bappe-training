@@ -2,7 +2,7 @@ import { BookmarkIcon, HeartIcon, StarIcon } from "lucide-react";
 
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
-export function ToggleGroupSpacing() {
+export function ToggleGroupSpacing({isStared, isBookmarked, lessonId}) {
   return (
     <ToggleGroup type="multiple" variant="outline" spacing={2} size="sm">
       <ToggleGroupItem

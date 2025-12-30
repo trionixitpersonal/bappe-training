@@ -1,7 +1,8 @@
 # main.py - Async FastAPI Application
-from fastapi import FastAPI, HTTPException, status
+from fastapi import FastAPI, HTTPException, status, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.exceptions import RequestValidationError
 from sqlalchemy import text
 from sqlmodel import SQLModel, select
 from contextlib import asynccontextmanager
@@ -9,6 +10,9 @@ from util.db import SessionDep, async_engine, AsyncSessionLocal
 from sqlalchemy.exc import SQLAlchemyError
 import time
 from fastapi.staticfiles import StaticFiles
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 from routes import createRoutes, userRoutes, adminRoutes, readRouter, publicRoutes
@@ -62,6 +66,30 @@ app.include_router(googleAuth.router)
 app.include_router(publicRoutes.router)
 
 app.mount("/static", StaticFiles(directory="static"), name="static")
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request: Request, exc: RequestValidationError):
+    """Handle FastAPI request validation errors with detailed messages"""
+    errors = []
+    for error in exc.errors():
+        field = ".".join(str(loc) for loc in error.get("loc", []))
+        msg = error.get("msg", "Validation error")
+        error_type = error.get("type", "unknown")
+        errors.append({
+            "field": field,
+            "message": msg,
+            "type": error_type
+        })
+    
+    logger.error(f"Request validation error: {errors}")
+    
+    return JSONResponse(
+        status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+        content={
+            "detail": "Validation error",
+            "errors": errors
+        }
+    )
 
 @app.get("/")
 async def root():

@@ -1,5 +1,6 @@
 from fastapi import FastAPI , APIRouter, HTTPException, UploadFile, File, Form,status
 from fastapi.responses import JSONResponse
+from fastapi.exceptions import RequestValidationError
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 from pydantic import BaseModel, Field, ValidationError, field_validator, model_validator
@@ -829,6 +830,16 @@ async def create_lesson(
     resource_files: Annotated[Optional[List[UploadFile]], File()] = None,
 ):
     try:
+        # Log received parameters for debugging
+        logger.info(f"Received lesson creation request - course_id: {course_id}, part_id: {part_id}, title: {title[:50] if title else None}...")
+        
+        # Check if course_id is provided and not empty
+        if not course_id or (isinstance(course_id, str) and len(course_id.strip()) == 0):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="course_id is required and cannot be empty."
+            )
+        
         # Validate course_id format and existence
         try:
             course_uuid = UUID(course_id)
@@ -861,7 +872,7 @@ async def create_lesson(
         find_statement_part = await session.execute(
             select(CoursePart).where(CoursePart.id == part_uuid)
         )
-        existing_part = find_statement_part.first()
+        existing_part = find_statement_part.scalar_one_or_none()
         
         if not existing_part:
             raise HTTPException(
@@ -1180,6 +1191,22 @@ async def create_lesson(
     except HTTPException:
         # Re-raise HTTP exceptions (they already have proper status codes)
         raise
+    
+    except RequestValidationError as e:
+        # FastAPI validation errors (missing/invalid form fields)
+        logger.error(f"Request validation error: {str(e)}")
+        # Extract more detailed error information
+        error_details = []
+        if hasattr(e, 'errors') and e.errors():
+            for error in e.errors():
+                field = ".".join(str(loc) for loc in error.get("loc", []))
+                msg = error.get("msg", "Validation error")
+                error_details.append(f"{field}: {msg}")
+        detail_msg = "; ".join(error_details) if error_details else str(e)
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail=f"Validation error: {detail_msg}"
+        )
         
     except IntegrityError as e:
         await session.rollback()
@@ -1207,8 +1234,8 @@ async def create_lesson(
         
     except Exception as e:
         await session.rollback()
-        logger.error(f"Unexpected error: {str(e)}")
+        logger.error(f"Unexpected error: {str(e)}", exc_info=True)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="An unexpected error occurred"
+            detail=f"An unexpected error occurred: {str(e)}"
         )

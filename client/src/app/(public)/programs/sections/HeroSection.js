@@ -25,18 +25,17 @@ const HeroText = () => {
     <div className="relative box-border caret-transparent min-h-fit order-2 text-center w-full pt-8 px-4 md:order-1 md:text-left md:w-[33.3333%] md:pt-0 md:px-0">
       <div className="text-3xl font-bold box-border caret-transparent tracking-[0.25px] leading-9 min-h-fit text-center font-grotesk_bold md:text-5xl md:leading-[56px] md:text-left">
         <p className="text-3xl box-border caret-transparent leading-9 text-center md:text-5xl md:leading-[56px] md:text-left">
-          Get 50% off Mindvalley membership
+          Early Access Discount
         </p>
       </div>
       <div className="text-lg box-border caret-transparent tracking-[0.25px] leading-[22px] text-center mt-2 font-grotesk_medium md:text-xl md:leading-6 md:text-left md:mt-4">
         <p className="text-lg box-border caret-transparent leading-[22px] text-center md:text-xl md:leading-6 md:text-left">
-          This Black Friday get 50% off Mindvalley Membership and get unlimited
-          access to all quests, meditations, trainings, private social network,
-          and a lot more
+          Enjoy 50% savings on every course, available exclusively to the first
+          200 enrollments.
         </p>
       </div>
       <a
-        href="https://www.mindvalley.com/membership/blackfriday?itm_source=storefront&itm_campaign=qaap_evergreen&otag=mv.com_qaap_topbanner_programpage%2Ctop_navigation"
+        href="#"
         className="text-white items-center bg-[linear-gradient(rgb(155,55,242),rgb(122,18,212))] box-border caret-transparent flex h-12 justify-center tracking-[0.25px] leading-5 min-h-fit min-w-full text-center w-fit mt-4 mx-auto px-6 py-3 rounded-[999px] font-grotesk_medium md:min-w-[220px] md:mt-6 md:mx-0 hover:bg-purple-700"
       >
         Claim This Offer
@@ -61,7 +60,7 @@ const HeroVideo = () => {
                     autoPlay
                     playsInline
                     preload="auto"
-                    src="https://assets.mindvalley.com/api/v1/assets/419adf75-1cab-400c-88b0-0236c32bce03.mp4"
+                    src="/imgs/videos/all-program-promossion.mp4"
                     muted
                     className="absolute box-border caret-transparent h-full max-w-full w-full left-0 top-0"
                   >

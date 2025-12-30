@@ -1,9 +1,10 @@
 from fastapi import APIRouter, Depends, HTTPException,status
 from sqlmodel import select
 from sqlalchemy.orm import selectinload
+from sqlalchemy import exists, and_
 from typing import List, Optional
 from enum import Enum
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 from typing import Annotated
 from uuid import UUID
 from datetime import datetime, timezone
@@ -63,7 +64,7 @@ class ResourceModel(BaseModel):
     id: UUID
     resource_type: ResourceTypeEnum
     title: str
-    description: str
+    description: Optional[str]
     link: str
     display_order: int
 
@@ -184,7 +185,7 @@ class StarResponse(BaseModel):
 class CourseProgressCard(BaseModel):
     course_id: UUID
     course_title: str
-    course_thumnail_url: str
+    course_thumbnail_url: str
     course_alt_text: str
     total_lessons: int
     completed_lessons: int
@@ -435,8 +436,6 @@ async def get_course_nav(
     return course_nav
 
 #lesson details
-from sqlalchemy import exists, and_
-
 @router.get('/lesson-detail/{lesson_id}', response_model=LessonDetails, status_code=status.HTTP_200_OK)
 async def get_lesson_details(
     lesson_id: UUID,
@@ -588,7 +587,7 @@ async def mark_lesson_as_complete(
         )
     
     # Step 4: Mark as complete
-    current_time = datetime.now(timezone.utc)
+    current_time = datetime.utcnow()
     
     if lesson_progress:
         # Update existing
@@ -651,6 +650,7 @@ async def bookmark_a_lesson(
     Idempotent - returns success if already bookmarked.
     """
     
+    
     # Step 1: Verify lesson exists
     lesson_statement = select(Lesson).where(Lesson.id == lesson_id)
     lesson_result = await session.execute(lesson_statement)
@@ -695,7 +695,7 @@ async def bookmark_a_lesson(
         )
     
     # Step 4: Create bookmark
-    current_time = datetime.now(timezone.utc)
+    current_time = datetime.utcnow()
     bookmark = LessonBookmark(
         user_id=user.id,
         lesson_id=lesson_id,
@@ -778,7 +778,7 @@ async def star_a_lesson(
         )
     
     # Step 4: Create star
-    current_time = datetime.now(timezone.utc)
+    current_time = datetime.utcnow()
     star = LessonStar(
         user_id=user.id,
         lesson_id=lesson_id,
@@ -811,10 +811,6 @@ async def get_ongoing_courses(
     session: SessionDep,
     user: Annotated[UserPublic, Depends(dummy_current_user)]
 ):
-    """
-    Optimized version: Fetches all data in fewer queries.
-    """
-    
     try:
         # Step 1: Fetch all active enrollments with courses
         enrollments_statement = (
@@ -916,7 +912,7 @@ async def get_ongoing_courses(
         
         return ongoing_courses
     
-    except Exception as e:
+    except ValidationError  as e:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Error fetching ongoing courses: {str(e)}"

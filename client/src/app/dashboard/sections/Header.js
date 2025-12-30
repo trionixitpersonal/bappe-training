@@ -40,7 +40,12 @@ import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 
 const components = [
   {
@@ -89,7 +94,7 @@ export function Header() {
   }, []);
 
   return (
-    <header 
+    <header
       className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 transition-all duration-200"
       suppressHydrationWarning
     >
@@ -101,7 +106,7 @@ export function Header() {
             className="flex items-center transition-opacity hover:opacity-80 duration-200"
           >
             <Image
-              src="/mobile UI/nv-logo.png"
+              src="/imgs/nv-logo.png"
               alt="Buppy Training Logo"
               width={60}
               height={20}
@@ -156,7 +161,7 @@ export function Header() {
 
                 <NavigationMenuItem>
                   <NavigationMenuTrigger className="transition-colors duration-200">
-                    Components
+                    Programs
                   </NavigationMenuTrigger>
                   <NavigationMenuContent>
                     <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
@@ -173,7 +178,7 @@ export function Header() {
                   </NavigationMenuContent>
                 </NavigationMenuItem>
 
-                <NavigationMenuItem>
+                {/* <NavigationMenuItem>
                   <NavigationMenuLink
                     asChild
                     className={navigationMenuTriggerStyle()}
@@ -185,7 +190,7 @@ export function Header() {
                       Docs
                     </Link>
                   </NavigationMenuLink>
-                </NavigationMenuItem>
+                </NavigationMenuItem> */}
               </NavigationMenuList>
             </NavigationMenu>
           )}
@@ -198,95 +203,98 @@ export function Header() {
           {/* Desktop User Menu */}
           {mounted && (
             <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                variant="ghost"
-                className="relative h-10 w-10 rounded-full transition-all duration-200 hover:ring-2 hover:ring-ring hover:ring-offset-2"
-              >
-                <Avatar className="h-9 w-9">
-                  <AvatarImage src="https://github.com/shadcn.png" alt="User" />
-                  <AvatarFallback>CN</AvatarFallback>
-                </Avatar>
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent className="w-56" align="end" forceMount>
-              <DropdownMenuLabel className="font-normal">
-                <div className="flex flex-col space-y-1">
-                  <p className="text-sm font-medium leading-none">John Doe</p>
-                  <p className="text-xs leading-none text-muted-foreground">
-                    john@example.com
-                  </p>
-                </div>
-              </DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              <DropdownMenuGroup>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  className="relative h-10 w-10 rounded-full transition-all duration-200 hover:ring-2 hover:ring-ring hover:ring-offset-2"
+                >
+                  <Avatar className="h-9 w-9">
+                    <AvatarImage
+                      src="https://github.com/shadcn.png"
+                      alt="User"
+                    />
+                    <AvatarFallback>CN</AvatarFallback>
+                  </Avatar>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-56" align="end" forceMount>
+                <DropdownMenuLabel className="font-normal">
+                  <div className="flex flex-col space-y-1">
+                    <p className="text-sm font-medium leading-none">John Doe</p>
+                    <p className="text-xs leading-none text-muted-foreground">
+                      john@example.com
+                    </p>
+                  </div>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuGroup>
+                  <DropdownMenuItem className="cursor-pointer transition-colors duration-150">
+                    <span className="flex-1">Profile</span>
+                    <Badge
+                      variant="secondary"
+                      className="ml-2 bg-blue-500 text-white dark:bg-blue-600 gap-1 flex items-center"
+                    >
+                      <BadgeCheck className="h-3 w-3" />
+                      <span className="text-xs">Verified</span>
+                    </Badge>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="cursor-pointer transition-colors duration-150">
+                    Billing
+                    <DropdownMenuShortcut>⌘B</DropdownMenuShortcut>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="cursor-pointer transition-colors duration-150">
+                    Settings
+                    <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="cursor-pointer transition-colors duration-150">
+                    Keyboard shortcuts
+                    <DropdownMenuShortcut>⌘K</DropdownMenuShortcut>
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
+                <DropdownMenuSeparator />
+                <DropdownMenuGroup>
+                  <DropdownMenuItem className="cursor-pointer transition-colors duration-150">
+                    Team
+                  </DropdownMenuItem>
+                  <DropdownMenuSub>
+                    <DropdownMenuSubTrigger className="cursor-pointer">
+                      Invite users
+                    </DropdownMenuSubTrigger>
+                    <DropdownMenuPortal>
+                      <DropdownMenuSubContent>
+                        <DropdownMenuItem className="cursor-pointer transition-colors duration-150">
+                          Email
+                        </DropdownMenuItem>
+                        <DropdownMenuItem className="cursor-pointer transition-colors duration-150">
+                          Message
+                        </DropdownMenuItem>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem className="cursor-pointer transition-colors duration-150">
+                          More...
+                        </DropdownMenuItem>
+                      </DropdownMenuSubContent>
+                    </DropdownMenuPortal>
+                  </DropdownMenuSub>
+                  <DropdownMenuItem className="cursor-pointer transition-colors duration-150">
+                    New Team
+                    <DropdownMenuShortcut>⌘+T</DropdownMenuShortcut>
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
+                <DropdownMenuSeparator />
                 <DropdownMenuItem className="cursor-pointer transition-colors duration-150">
-                  <span className="flex-1">Profile</span>
-                  <Badge
-                    variant="secondary"
-                    className="ml-2 bg-blue-500 text-white dark:bg-blue-600 gap-1 flex items-center"
-                  >
-                    <BadgeCheck className="h-3 w-3" />
-                    <span className="text-xs">Verified</span>
-                  </Badge>
+                  GitHub
                 </DropdownMenuItem>
                 <DropdownMenuItem className="cursor-pointer transition-colors duration-150">
-                  Billing
-                  <DropdownMenuShortcut>⌘B</DropdownMenuShortcut>
+                  Support
                 </DropdownMenuItem>
-                <DropdownMenuItem className="cursor-pointer transition-colors duration-150">
-                  Settings
-                  <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
+                <DropdownMenuItem disabled>API</DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem className="cursor-pointer text-red-600 focus:text-red-600 transition-colors duration-150">
+                  Log out
+                  <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
                 </DropdownMenuItem>
-                <DropdownMenuItem className="cursor-pointer transition-colors duration-150">
-                  Keyboard shortcuts
-                  <DropdownMenuShortcut>⌘K</DropdownMenuShortcut>
-                </DropdownMenuItem>
-              </DropdownMenuGroup>
-              <DropdownMenuSeparator />
-              <DropdownMenuGroup>
-                <DropdownMenuItem className="cursor-pointer transition-colors duration-150">
-                  Team
-                </DropdownMenuItem>
-                <DropdownMenuSub>
-                  <DropdownMenuSubTrigger className="cursor-pointer">
-                    Invite users
-                  </DropdownMenuSubTrigger>
-                  <DropdownMenuPortal>
-                    <DropdownMenuSubContent>
-                      <DropdownMenuItem className="cursor-pointer transition-colors duration-150">
-                        Email
-                      </DropdownMenuItem>
-                      <DropdownMenuItem className="cursor-pointer transition-colors duration-150">
-                        Message
-                      </DropdownMenuItem>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem className="cursor-pointer transition-colors duration-150">
-                        More...
-                      </DropdownMenuItem>
-                    </DropdownMenuSubContent>
-                  </DropdownMenuPortal>
-                </DropdownMenuSub>
-                <DropdownMenuItem className="cursor-pointer transition-colors duration-150">
-                  New Team
-                  <DropdownMenuShortcut>⌘+T</DropdownMenuShortcut>
-                </DropdownMenuItem>
-              </DropdownMenuGroup>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem className="cursor-pointer transition-colors duration-150">
-                GitHub
-              </DropdownMenuItem>
-              <DropdownMenuItem className="cursor-pointer transition-colors duration-150">
-                Support
-              </DropdownMenuItem>
-              <DropdownMenuItem disabled>API</DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem className="cursor-pointer text-red-600 focus:text-red-600 transition-colors duration-150">
-                Log out
-                <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+              </DropdownMenuContent>
+            </DropdownMenu>
           )}
 
           {/* Mobile Menu */}

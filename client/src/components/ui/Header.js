@@ -69,7 +69,7 @@ export default function Header() {
       },
       {
         label: "Events",
-        href: "#events",
+        href: "/events",
       },
       {
         label: "Gallery",
@@ -130,7 +130,7 @@ export default function Header() {
           <div className="flex-shrink-0 flex items-center">
             <Link href="/" className="flex items-center">
               <Image
-                src="/mobile UI/nv-logo.png"
+                src="/imgs/nv-logo.png"
                 alt="Buppy Training Logo"
                 width={60}
                 height={30}

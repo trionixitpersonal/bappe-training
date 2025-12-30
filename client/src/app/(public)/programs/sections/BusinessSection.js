@@ -16,13 +16,8 @@ export const BusinessSection = () => {
                 </div>
                 <div className="text-gray-800 box-border caret-transparent tracking-[0.35px] min-h-fit mt-2 mb-8 md:mt-4">
                   <p className="box-border caret-transparent">
-                    With over 12 million learners in 100+ different countries,
-                    we&#39;ve learned what it takes to help business leaders
-                    retain, empower, and engage their best people — to help your
-                    people become the best possible versions of themselves so
-                    they can give their best at work. Bring the transformational
-                    content of Mindvalley to your team to boost performance,
-                    increase happiness and improve engagement.
+                    Empower your teams with structured learning programs that
+                    improve performance, engagement, and professional growth.
                   </p>
                 </div>
               </div>
@@ -31,7 +26,7 @@ export const BusinessSection = () => {
                 href=""
                 className="text-white items-center bg-[linear-gradient(rgb(155,55,242),rgb(122,18,212))] box-border caret-transparent flex h-12 justify-center tracking-[0.25px] leading-5 min-h-fit min-w-full text-center w-fit mt-8 mx-auto px-6 py-3 rounded-[999px] font-grotesk_medium md:min-w-[220px] hover:bg-purple-700"
               >
-                Get Mindvalley for business
+                Get Bappe Training for business
               </Link>
             </div>
           </article>

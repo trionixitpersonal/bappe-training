@@ -3,11 +3,13 @@ import { ProgramCard } from "@/components/ui/ProgramCard";
 import React from "react";
 import { BentoGrid, BentoGridItem } from "@/components/ui/bento-grid";
 import {
+  IconFileCertificate,
   IconClipboardCopy,
   IconFileBroken,
   IconSignature,
   IconTableColumn,
 } from "@tabler/icons-react";
+import { GraduationCap, LibraryBig, UserStar } from "lucide-react";
 
 export function BentoGridSecondDemo() {
   return (
@@ -31,37 +33,40 @@ const Skeleton = () => (
 );
 const items = [
   {
-    title: "Bappe Training Mastery Degrees",
-    description: "Explore the birth of groundbreaking ideas and inventions.",
-    // header: <Skeleton />,
-    className: "md:col-span-2",
-    icon: <IconClipboardCopy className="h-4 w-4 text-neutral-500" />,
-    background: "/imgs/course_1.jpg",
-  },
-  {
-    title: "Become a Bappe Training Certified Coach",
-    description: "Dive into the transformative power of technology.",
-    // header: <Skeleton />,
-    className: "md:col-span-1",
-    icon: <IconFileBroken className="h-4 w-4 text-neutral-500" />,
-    background: "/imgs/course_1.jpg",
-  },
-  {
-    title: "Explore Bappe Training events",
-    description: "Discover the beauty of thoughtful and functional design.",
-    // header: <Skeleton />,
-    className: "md:col-span-1",
-    icon: <IconSignature className="h-4 w-4 text-neutral-500" />,
-    background: "/imgs/course_1.jpg",
-  },
-  {
-    title: "The Power of Communication",
+    title: "Featured Courses",
     description:
-      "Understand the impact of effective communication in our lives.",
+      "Discover our most in-demand courses, selected for quality, relevance, and learner success.",
     // header: <Skeleton />,
     className: "md:col-span-2",
-    icon: <IconTableColumn className="h-4 w-4 text-neutral-500" />,
+    icon: <LibraryBig className="h-4 w-4 text-black" />,
     background: "/imgs/course_1.jpg",
+  },
+  {
+    title: "Degrees & Diplomas",
+    description:
+      "Pursue structured academic programs designed to support long-term career and professional growth.",
+    // header: <Skeleton />,
+    className: "md:col-span-1",
+    icon: <GraduationCap className="h-4 w-4 text-black" />,
+    background: "/imgs/Degrees.jpg",
+  },
+  {
+    title: "Professional Certificates",
+    description:
+      "Earn recognised certificates that validate your skills and strengthen your professional profile.",
+    // header: <Skeleton />,
+    className: "md:col-span-1",
+    icon: <IconFileCertificate className="h-4 w-4 text-black" />,
+    background: "/imgs/certificate_1.png",
+  },
+  {
+    title: "Community Learning",
+    description:
+      "Join a collaborative learning community where learners, mentors, and experts grow together.",
+    // header: <Skeleton />,
+    className: "md:col-span-2",
+    icon: <UserStar className="h-4 w-4 text-white" />,
+    background: "/imgs/Community.jpg",
   },
 ];
 

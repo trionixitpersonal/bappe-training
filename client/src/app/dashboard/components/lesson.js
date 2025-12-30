@@ -52,7 +52,7 @@ export default function Lesson({ lesson, courseSlug }) {
 
   const thumbnailUrl = getThumbnailUrl();
   const duration = formatDuration(lesson.video_duration_seconds);
-  const lessonUrl = `/dashboard/course-details/${courseSlug}/lesson/${lesson.slug}`;
+  const lessonUrl = `/dashboard/course-details/${courseSlug}/lesson/${lesson.id}`;
 
   return (
     <Link href={lessonUrl} className="block">

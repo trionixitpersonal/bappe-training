@@ -16,7 +16,7 @@ export default function ALLProgram() {
       <FeaturedLogos />
       <ExploreCategorySection />
       <SuccessStories />
-      <TrainersSection />
+      {/* <TrainersSection /> */}
       <BusinessSection />
       {/* <MembershipSection /> */}
       <FAQ />

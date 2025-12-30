@@ -10,7 +10,7 @@ export default function Header() {
             <Image
               width={100}
               height={100}
-              src="/mobile UI/nv-logo.png"
+              src="/imgs/nv-logo.png"
               alt="navlogo"
               className="h-5 w-20 md:h-5 md:w-30"
             />

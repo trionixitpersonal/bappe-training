@@ -106,7 +106,7 @@ export default function NewsletterSignup() {
                 <Image
                   width={400}
                   height={400}
-                  src="/imgs/head-shot_1.jpg"
+                  src="/imgs/Bappe_Potrait.jpeg"
                   alt="Founder and CEO of Bappe Training"
                   className="box-border caret-transparent max-w-full w-full rounded-2xl"
                 />
@@ -122,15 +122,14 @@ export default function NewsletterSignup() {
             </div>
             <div className="text-lg box-border caret-transparent tracking-[0.25px] leading-[22px] min-h-fit mt-4 font-grotesk_medium md:text-xl md:leading-6 md:mt-6">
               <p className="text-lg box-border caret-transparent leading-[22px] md:text-xl md:leading-6">
-                Upgrade Your Mind. Elevate Your Life. Shape the Future.
+                Consistent learning. Real progress.
               </p>
             </div>
             <div className="text-gray-800 box-border caret-transparent tracking-[0.35px] min-h-fit my-4 md:mt-6 md:mb-12">
               <p className="box-border caret-transparent">
                 <span className="box-border caret-transparent">
-                  Welcome to Bappe Training Daily. We'll send you the latest
-                  breakthroughs in personal growth, performance, and
-                  transformation—straight to your inbox
+                  Build lasting skills through focused lessons, expert guidance,
+                  and continuous improvement.
                 </span>
               </p>
             </div>

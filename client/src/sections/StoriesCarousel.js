@@ -171,31 +171,31 @@ function TestimonialCard({ testimonial, isActive }) {
   return (
     <motion.div
       className={cn(
-        "shrink-0 basis-[70%] sm:basis-[65%] md:basis-[60%] lg:basis-[55%] px-2 sm:px-3"
+        "shrink-0 basis-[85%] sm:basis-[70%] md:basis-[55%] lg:basis-[42%] xl:basis-[36%] px-2 sm:px-3"
       )}
       initial={{
-        scale: 0.85,
-        opacity: 0.5,
+        scale: 0.9,
+        opacity: 0.6,
       }}
       animate={{
-        scale: isActive ? 1 : 0.85,
-        opacity: isActive ? 1 : 0.5,
+        scale: isActive ? 1 : 0.9,
+        opacity: isActive ? 1 : 0.6,
       }}
       transition={transition}
     >
-      <div className="h-[600px] sm:h-[650px] md:h-[700px] bg-white dark:bg-neutral-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
-        {/* Image Section - Fixed Height */}
+      <div className="h-[720px] sm:h-[740px] md:h-[760px] bg-white dark:bg-neutral-900 border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
+        {/* Image Section - Portrait aspect ratio */}
         {testimonial.imageUrl && (
           <Link
             href={testimonial.readMoreUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="relative block w-full h-[280px] sm:h-[300px] md:h-[320px] bg-gray-100 dark:bg-gray-800 overflow-hidden group shrink-0"
+            className="relative block w-full bg-gray-100 dark:bg-gray-800 overflow-hidden group shrink-0"
             aria-label={`Read story: ${testimonial.title}`}
           >
-            <AspectRatio ratio={3 / 4} className="overflow-hidden h-full">
+            <AspectRatio ratio={4 / 5} className="overflow-hidden">
               <div
-                className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-500 group-hover:scale-105"
+                className="absolute inset-0 bg-cover bg-top bg-no-repeat transition-transform duration-500 group-hover:scale-105"
                 style={{
                   backgroundImage: `url(${testimonial.imageUrl})`,
                 }}
@@ -204,10 +204,10 @@ function TestimonialCard({ testimonial, isActive }) {
           </Link>
         )}
 
-        {/* Content Section - Fixed with flex-1 */}
-        <div className="flex-1 flex flex-col p-4 sm:p-6 min-h-0 overflow-hidden">
+        {/* Content Section - Adjusted spacing */}
+        <div className="flex-1 flex flex-col p-4 sm:p-5 min-h-0 overflow-hidden">
           {/* Title */}
-          <h3 className="text-lg sm:text-xl md:text-[22px] font-bold tracking-tight leading-tight mb-3 sm:mb-4">
+          <h3 className="text-base sm:text-lg md:text-xl font-bold tracking-tight leading-tight mb-2 sm:mb-3">
             <Link
               href={testimonial.readMoreUrl}
               target="_blank"
@@ -220,28 +220,14 @@ function TestimonialCard({ testimonial, isActive }) {
           </h3>
 
           {/* Description */}
-          <p className="text-gray-800 dark:text-gray-200 text-sm sm:text-base tracking-wide leading-relaxed mb-4 flex-1 line-clamp-3 sm:line-clamp-4">
+          <p className="text-gray-700 dark:text-gray-300 text-sm sm:text-base tracking-normal leading-relaxed mb-4 line-clamp-4">
             {testimonial.description}
           </p>
 
-          {/* Read More Link */}
-          <div className="mb-4 sm:mb-6">
-            <Link
-              href={testimonial.readMoreUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-medium text-purple-700 dark:text-purple-400 hover:underline transition-colors duration-200 inline-flex items-center gap-1"
-              aria-label={`Read more about: ${testimonial.title}`}
-            >
-              Read more
-              <ChevronRight className="h-4 w-4" />
-            </Link>
-          </div>
-
           {/* Author Info */}
-          <div className="flex items-start gap-3 sm:gap-4 pt-4 border-t border-zinc-200 dark:border-zinc-800">
+          <div className="flex items-start gap-3 pt-4 mt-auto border-t border-zinc-200 dark:border-zinc-800 shrink-0">
             {testimonial.author.imageUrl && (
-              <div className="relative shrink-0 w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-lg overflow-hidden hidden sm:block">
+              <div className="relative shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-lg overflow-hidden">
                 <Image
                   src={testimonial.author.imageUrl}
                   alt={testimonial.author.name}
@@ -251,13 +237,13 @@ function TestimonialCard({ testimonial, isActive }) {
               </div>
             )}
             <div className="flex-1 min-w-0">
-              <p className="text-sm sm:text-base font-medium text-gray-900 dark:text-gray-100 truncate">
+              <p className="text-sm sm:text-base font-medium text-gray-900 dark:text-gray-100 line-clamp-1">
                 {testimonial.author.name}
               </p>
-              <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 truncate">
+              <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 line-clamp-2">
                 {testimonial.author.role}
               </p>
-              <p className="text-xs text-zinc-500 dark:text-zinc-500 truncate mt-0.5">
+              <p className="text-xs text-zinc-500 dark:text-zinc-500 line-clamp-1 mt-0.5">
                 {testimonial.author.location}
               </p>
             </div>
@@ -290,12 +276,16 @@ function DotButton({ selected = false, onClick }) {
 // Main Testimonial Carousel Component
 function TestimonialCarousel({ testimonials, options = { loop: true } }) {
   const [emblaRef, emblaApi] = useEmblaCarousel({
-    ...options,
+    loop: true,
     align: "center",
+    skipSnaps: false,
+    dragFree: false,
+    startIndex: 0,
+    slidesToScroll: 1,
     breakpoints: {
-      "(min-width: 640px)": { align: "center", slidesToScroll: 1 },
-      "(min-width: 768px)": { align: "center", slidesToScroll: 1 },
-      "(min-width: 1024px)": { align: "center", slidesToScroll: 1 },
+      "(min-width: 640px)": { align: "center" },
+      "(min-width: 768px)": { align: "center" },
+      "(min-width: 1024px)": { align: "center" },
     },
   });
 
@@ -315,7 +305,6 @@ function TestimonialCarousel({ testimonials, options = { loop: true } }) {
       <div className="overflow-hidden" ref={emblaRef}>
         <div className="flex touch-pan-y touch-pinch-zoom">
           {testimonials.map((testimonial, index) => {
-            // Use selectedIndex directly - Embla handles loop mode correctly
             const isActive = index === selectedIndex;
             return (
               <TestimonialCard

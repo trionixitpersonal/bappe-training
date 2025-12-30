@@ -23,10 +23,12 @@ const base_url = process.env.NEXT_PUBLIC_API_BASE_URL;
 export default function LessonDetailsPageLayout({ children }) {
   const params = useParams();
   const slug = params.slug;
-  const lessonSlug = params.lessonSlug; // Get current lesson slug from URL
+
+  const lessonSlug = params.lessonslug; // Get current lesson slug from URL
 
   const [iscourseId, setIsCourseId] = useState(null);
   const [isCourseSlug, setIsCourseSlug] = useState(null);
+  const [allLessons, setAllLessons] = useState([]);
   const [isActiveLessonId, setIsActiveLessonId] = useState(null);
   const [isActiveLessonSlug, setIsActiveLessonSlug] = useState(null);
   const [isPreviousLessonId, setIsPreviousLessonId] = useState(null);
@@ -37,7 +39,6 @@ export default function LessonDetailsPageLayout({ children }) {
   const [courseData, setCourseData] = useState(null);
   const [courseTitle, setCourseTitle] = useState(null);
   const [courseParts, setCourseParts] = useState([]);
-  const [allLessons, setAllLessons] = useState([]); // Flattened list of all lessons
 
   console.log("Course ID:", iscourseId);
   console.log("Active Lesson ID:", isActiveLessonId);
@@ -108,7 +109,6 @@ export default function LessonDetailsPageLayout({ children }) {
         }
 
         const data = await response.json();
-        console.log();
         setCourseData(data);
 
         if (data.title) {
@@ -135,6 +135,7 @@ export default function LessonDetailsPageLayout({ children }) {
           // Sort by serial_no to ensure correct order
           flattenedLessons.sort((a, b) => a.serial_no - b.serial_no);
           setAllLessons(flattenedLessons);
+          console.log("All lessons", allLessons);
         }
       } catch (err) {
         console.error("Error fetching course sidebar:", err);
@@ -201,6 +202,10 @@ export default function LessonDetailsPageLayout({ children }) {
     isNextLessonSlug,
     allLessons,
   };
+
+  // const handleMarkCompleteFunction({lessonId}){
+
+  // }
 
   return (
     <LessonContext.Provider value={contextValue}>
@@ -322,7 +327,7 @@ export default function LessonDetailsPageLayout({ children }) {
               <div className="max-h-[calc(100vh-8rem)] bg-card text-card-foreground rounded-lg shadow-sm border border-border p-4 sticky top-24 flex flex-col overflow-hidden">
                 <div className="shrink-0 mb-4">
                   <h4 className="font-semibold text-sm mb-3 text-muted-foreground">
-                    LESSON PROGRESS
+                    {courseTitle}
                   </h4>
                   <div className="space-y-3">
                     <div>
@@ -374,7 +379,7 @@ export default function LessonDetailsPageLayout({ children }) {
                               <div className="space-y-2 pl-2 border-l-2 border-muted">
                                 {item?.lessons?.map((lesson, lessonIndex) => {
                                   const lessonUrl = lesson.slug
-                                    ? `/dashboard/course-details/${isCourseSlug}/lesson/${lesson.slug}`
+                                    ? `/dashboard/course-details/${isCourseSlug}/lesson/${lesson.id}`
                                     : "#";
                                   const isActive =
                                     lesson.slug === isActiveLessonSlug;

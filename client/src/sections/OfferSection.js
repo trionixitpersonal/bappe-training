@@ -190,8 +190,11 @@ export const CTASection = () => {
           </div>
           <div className="text-gray-600 text-xl box-border caret-transparent tracking-[0.25px] leading-6 min-h-fit text-center pt-6 pb-7 font-grotesk_medium md:text-2xl md:tracking-[0.3px] md:leading-[30px] md:pb-8">
             <p className="text-xl box-border caret-transparent tracking-[0.25px] leading-6 md:text-2xl md:tracking-[0.3px] md:leading-[30px]">
-              Unlock your fullest potential in any field with only 20-minutes a
-              day of invaluable coaching from the world's best
+              Take the first step toward a stronger future with BAPPE Training.
+              Our industry-focused programs are designed to help you build
+              practical skills, gain recognised knowledge, and progress
+              confidently in your chosen field. With structured learning, expert
+              guidance, and flexible study options, your journey starts here.
             </p>
           </div>
           <Link
@@ -200,7 +203,7 @@ export const CTASection = () => {
           >
             Choose A Program
           </Link>
-          <div className="box-border caret-transparent gap-x-4 hidden justify-center min-h-fit gap-y-4 md:flex">
+          {/* <div className="box-border caret-transparent gap-x-4 hidden justify-center min-h-fit gap-y-4 md:flex">
             <div className="*:data-[slot=avatar]:ring-background flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:">
               <Avatar>
                 <AvatarImage src="/imgs/head-shot_1.jpg" alt="@shadcn" />
@@ -238,29 +241,30 @@ export const CTASection = () => {
               </div>
             </div>
             <div className="box-border caret-transparent min-h-0 min-w-0 md:min-h-[auto] md:min-w-[auto]"></div>
-          </div>
+          </div> */}
         </div>
         <div className="box-border caret-transparent min-h-fit mt-20 md:mt-32">
           <div className="box-border caret-transparent max-w-none min-h-fit w-full mx-auto px-4 md:max-w-[1200px] md:px-0">
             <div className="box-border caret-transparent min-h-fit w-full mb-6 md:w-[66.6667%] md:mb-12">
               <div className="text-gray-800 text-sm box-border caret-transparent tracking-[0.5px] leading-5 min-h-fit uppercase font-grotesk_medium">
                 <p className="text-gray-600 box-border caret-transparent">
-                  growth in all areas
+                  Unlock Your Full Potential
                 </p>
               </div>
               <div className="text-[28px] box-border caret-transparent tracking-[0.25px] leading-[34px] min-h-fit pt-4 pb-0 font-grotesk_medium md:text-4xl md:leading-[44px] md:py-5">
                 <h3 className="text-[28px] box-border caret-transparent leading-[34px] md:text-4xl md:leading-[44px]">
-                  100+ of the world's top programs for personal growth and
-                  transformation
+                  Just 20 minutes a day to gain practical, career-ready
+                  knowledge from experienced educators and industry
+                  professionals.
                 </h3>
               </div>
-              <div className="text-gray-800 box-border caret-transparent hidden tracking-[0.35px] min-h-fit md:block">
+              {/* <div className="text-gray-800 box-border caret-transparent hidden tracking-[0.35px] min-h-fit md:block">
                 <p className="box-border caret-transparent">
                   Forge lasting transformations in your mind, body, soul, love
                   and career with 20-minute micro-coaching sessions each day led
                   by top-tier teachers worldwide.
                 </p>
-              </div>
+              </div> */}
             </div>
           </div>
           <div className="relative box-border caret-transparent overflow-hidden">

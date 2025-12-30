@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { InstructorHoverCard } from "../../components/InstructorHoverCard";
 import ContentView from "../../components/ContentView";
-import { BreadcrumbResponsive } from "../../../../components/ui/BreadcrumbResponsive";
+import { BreadcrumbResponsive } from "@/components/ui/BreadcrumbResponsive";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import LessonList from "../../components/LessonList";
 import { ResourseList } from "../../components/ResourseList";
@@ -41,8 +41,6 @@ export default function CourseOverviewPage() {
 
   useEffect(() => {
     const fetchCourseDetails = async () => {
-
-
       // Check if slug is available
       if (!slug) {
         const errorMsg = "Course slug is missing";

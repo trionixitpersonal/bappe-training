@@ -36,13 +36,13 @@ export default function Home() {
                 </p>
               </div>
               <CardsCarousel />
-              <PressSection />
+              {/* <PressSection /> */}
               <SuccessStories />
               <MembershipCTA />
 
               <AdvancedPrograms />
-              <StoriesCarousel />
-              <FAQ />
+              {/* <StoriesCarousel /> */}
+              {/* <FAQ /> */}
               <NewsletterSignup />
               {/* <section className="box-border caret-transparent hidden max-w-none min-h-fit w-full mt-20 mx-auto px-4 md:max-w-[1200px] md:mt-32 md:px-0">
                 <span className="box-border caret-transparent hidden"></span>

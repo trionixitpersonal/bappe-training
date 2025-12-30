@@ -43,7 +43,7 @@ export const SuccessStories = () => {
           </div>
           <div className="text-gray-800 hidden tracking-[0.35px] text-center md:block">
             <p className="text-sm md:text-base">
-              Buppy Training has some of the highest success rates in the world
+              Bappe Training has some of the highest success rates in the world
               at transforming our learners.
             </p>
           </div>
