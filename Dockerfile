@@ -7,7 +7,7 @@ WORKDIR /app
 COPY client/package.json client/package-lock.json* ./
 RUN npm ci
 
-# Copy source and build
+# Copy source and build (this includes tsconfig.json, jsconfig.json, next.config.mjs, and all source files)
 COPY client/ .
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production

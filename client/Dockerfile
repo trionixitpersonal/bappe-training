@@ -14,6 +14,7 @@ RUN npm ci
 FROM base AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
+# Copy all client files including config files (tsconfig.json, jsconfig.json, next.config.mjs)
 COPY client/ .
 
 # Set environment variables for build
