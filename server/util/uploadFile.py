@@ -3,7 +3,7 @@ import uuid
 from fastapi import UploadFile, HTTPException
 
 # Base directory for static files (mounted at /static in FastAPI)
-BASE_STATIC_DIR = "/app/resource"
+BASE_STATIC_DIR = "/static"
 
 ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".pdf", ".mp4"}
 
