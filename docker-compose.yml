@@ -1,6 +1,24 @@
 version: "3.8"
 
 services:
+  db:
+    image: postgres:15-alpine
+    container_name: buppy-db
+    environment:
+      POSTGRES_DB: bappe_training
+      POSTGRES_USER: bappeuser
+      POSTGRES_PASSWORD: bappepass123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bappeuser -d bappe_training"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
   backend:
     build:
       context: . # Root context for Dokploy compatibility
@@ -12,6 +30,9 @@ services:
       - shared-resource:/app/resource
     env_file:
       - ./server/.env
+    depends_on:
+      db:
+        condition: service_healthy
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
@@ -53,4 +74,6 @@ services:
 
 volumes:
   shared-resource:
+    driver: local
+  postgres-data:
     driver: local
